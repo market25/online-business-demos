@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Digitales Bewerbungs-Paket Schweiz: Lebenslauf-Vorlagen, Bewerbungsschreiben, Checklisten und Formulierungshilfen für CHF 29.">
+  <title>Bewerbungs-Paket Schweiz – Vorlagen für CHF 29</title>
+  <style>
+    :root{
+      --ink:#14213d; --muted:#5b6577; --blue:#0a4bd6; --blue-dark:#073a9e;
+      --sky:#eaf1ff; --green:#087f5b; --green-bg:#e6f7f0; --amber:#9a5b00;
+      --amber-bg:#fff4d6; --line:#dbe2ef; --card:#fff; --bg:#f6f8fc;
+      --shadow:0 18px 45px rgba(20,33,61,.12); --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+    a{color:var(--blue)}
+    .wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 0}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:-.02em}
+    .brand-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--blue);color:#fff;font-size:20px}
+    .brand small{display:block;color:var(--muted);font-weight:650;letter-spacing:0}
+    .nav{display:flex;gap:20px;font-size:15px;font-weight:700}
+    .nav a{color:var(--ink);text-decoration:none}
+    .hero{padding:58px 0 44px;background:radial-gradient(circle at 88% 8%,#cfe0ff 0,transparent 34%),linear-gradient(180deg,#fff 0,#f6f8fc 100%)}
+    .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:42px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid #bdd1ff;border-radius:999px;background:#fff;color:var(--blue-dark);font-size:14px;font-weight:800}
+    h1{margin:18px 0 16px;font-size:clamp(38px,6vw,68px);line-height:1.02;letter-spacing:-.055em}
+    h1 .accent{color:var(--blue)}
+    .lead{max-width:650px;margin:0;color:#34415c;font-size:clamp(18px,2.4vw,22px)}
+    .hero-points{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0}
+    .hero-point{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px}
+    .hero-point strong{display:block;font-size:17px}
+    .hero-point span{color:var(--muted);font-size:14px}
+    .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+    .btn{appearance:none;border:0;border-radius:15px;padding:16px 22px;font:inherit;font-weight:850;cursor:pointer;text-decoration:none;display:inline-flex;justify-content:center;align-items:center;gap:9px;transition:.18s ease}
+    .btn:active{transform:scale(.985)}
+    .btn-primary{background:var(--blue);color:#fff;box-shadow:0 12px 28px rgba(10,75,214,.28)}
+    .btn-primary:hover{background:var(--blue-dark)}
+    .btn-secondary{background:#fff;color:var(--ink);border:1px solid var(--line)}
+    .micro{color:var(--muted);font-size:14px}
+    .preview-card{background:#fff;border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:22px;transform:rotate(1deg)}
+    .preview-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+    .badge{display:inline-block;padding:5px 9px;border-radius:999px;background:var(--green-bg);color:var(--green);font-size:13px;font-weight:850}
+    .doc{border:1px solid var(--line);border-radius:18px;padding:20px;background:linear-gradient(180deg,#fff,#fbfcff)}
+    .doc h3{margin:0;font-size:24px;letter-spacing:-.03em}
+    .doc .role{color:var(--blue);font-weight:800;margin:2px 0 16px}
+    .doc h4{margin:18px 0 7px;font-size:13px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+    .doc p,.doc li{font-size:14.5px}
+    .doc ul{margin:6px 0;padding-left:19px}
+    .skeleton{height:9px;border-radius:99px;background:#e5ebf5;margin:8px 0}
+    .skeleton.short{width:58%}.skeleton.mid{width:78%}
+    section{padding:58px 0}
+    .section-head{max-width:760px;margin-bottom:28px}
+    .kicker{color:var(--blue);font-weight:900;letter-spacing:.09em;text-transform:uppercase;font-size:13px}
+    h2{margin:8px 0 10px;font-size:clamp(30px,4.4vw,46px);line-height:1.08;letter-spacing:-.04em}
+    .section-head p{margin:0;color:var(--muted);font-size:18px}
+    .grid{display:grid;gap:16px}
+    .grid-3{grid-template-columns:repeat(3,1fr)}
+    .grid-2{grid-template-columns:repeat(2,1fr)}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+    .icon{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--sky);font-size:23px;margin-bottom:16px}
+    .card h3{margin:0 0 8px;font-size:20px;letter-spacing:-.02em}
+    .card p{margin:0;color:var(--muted)}
+    .card ul{margin:14px 0 0;padding-left:20px;color:#34415c}
+    .example{background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;padding:16px;border-bottom:1px solid var(--line);background:#fbfcff}
+    .tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font:inherit;font-weight:800;cursor:pointer}
+    .tab[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+    .example-body{padding:26px}
+    .compare{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .compare-box{border-radius:18px;padding:20px}
+    .before{background:#fff7f7;border:1px solid #f2cccc}
+    .after{background:var(--green-bg);border:1px solid #b9e5d2}
+    .compare-box h3{margin:0 0 10px;font-size:16px}
+    .compare-box p{margin:0}
+    .check-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:start}
+    .checklist{display:grid;gap:10px}
+    .check-item{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;cursor:pointer}
+    .check-item input{width:21px;height:21px;margin-top:2px;accent-color:var(--blue);flex:0 0 auto}
+    .check-item strong{display:block}
+    .check-item span{color:var(--muted);font-size:14.5px}
+    .score-card{position:sticky;top:92px;background:var(--ink);color:#fff;border-radius:24px;padding:26px;box-shadow:var(--shadow)}
+    .score{font-size:58px;font-weight:900;letter-spacing:-.05em;line-height:1}
+    .progress{height:12px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;margin:18px 0}
+    .progress-bar{height:100%;width:0;background:#51d6a4;border-radius:99px;transition:width .25s ease}
+    .score-card p{color:#d7deee}
+    .steps{counter-reset:step}
+    .step{position:relative;padding-left:70px}
+    .step::before{counter-increment:step;content:counter(step);position:absolute;left:22px;top:22px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-weight:900}
+    .price-wrap{display:grid;grid-template-columns:1fr .82fr;gap:20px;align-items:stretch}
+    .price-card{background:var(--ink);color:#fff;border-radius:28px;padding:32px;box-shadow:var(--shadow)}
+    .price{font-size:64px;font-weight:950;letter-spacing:-.06em;line-height:1;margin:14px 0}
+    .price small{font-size:18px;letter-spacing:0;color:#cbd6ec}
+    .price-card ul{padding-left:21px;color:#eef2fb}
+    .price-card .btn{width:100%;margin-top:14px}
+    .notice{border-radius:18px;padding:18px;background:var(--amber-bg);border:1px solid #f0d48a;color:#684300}
+    .notice strong{color:#4d3200}
+    .faq{display:grid;gap:12px}
+    details{background:#fff;border:1px solid var(--line);border-radius:17px;padding:18px 20px}
+    summary{cursor:pointer;font-weight:850}
+    details p{color:var(--muted);margin:12px 0 0}
+    .final{background:linear-gradient(135deg,var(--blue),#123a8f);color:#fff;border-radius:30px;padding:38px;text-align:center}
+    .final h2{color:#fff}.final p{color:#dbe7ff;max-width:680px;margin:0 auto 24px}
+    .final .btn{background:#fff;color:var(--blue-dark)}
+    footer{padding:34px 0 110px;color:var(--muted);font-size:14px}
+    .footer-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px}
+    .sticky-cta{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none;align-items:center;justify-content:space-between;gap:12px;background:rgba(20,33,61,.96);color:#fff;border-radius:18px;padding:12px;box-shadow:var(--shadow)}
+    .sticky-cta strong{display:block;line-height:1.15}.sticky-cta span{color:#cbd6ec;font-size:13px}
+    .sticky-cta .btn{padding:13px 17px;white-space:nowrap}
+    .toast{position:fixed;left:50%;bottom:96px;z-index:40;transform:translate(-50%,20px);opacity:0;pointer-events:none;max-width:min(520px,calc(100% - 32px));background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:16px;padding:16px 18px;font-weight:750;transition:.22s ease}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:860px){
+      .nav{display:none}.hero{padding-top:38px}.hero-grid,.check-layout,.price-wrap{grid-template-columns:1fr}
+      .preview-card{transform:none}.grid-3{grid-template-columns:1fr}.grid-2{grid-template-columns:1fr}
+      .score-card{position:static}.sticky-cta{display:flex}section{padding:44px 0}
+    }
+    @media(max-width:560px){
+      .wrap{width:calc(100% - 24px)}.hero-points{grid-template-columns:1fr}.compare{grid-template-columns:1fr}
+      .cta-row .btn{width:100%}.brand small{display:none}.price{font-size:54px}.final{padding:28px 20px}
+      .example-body,.card{padding:20px}.step{padding-left:64px}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand" aria-label="Bewerbungs-Paket Schweiz">
+        <span class="brand-mark" aria-hidden="true">✓</span>
+        <span>Bewerbungs-Paket<small>Schweiz · digitale Vorlagen</small></span>
+      </div>
+      <nav class="nav" aria-label="Hauptnavigation">
+        <a href="#inhalt">Inhalt</a>
+        <a href="#beispiel">Beispiel</a>
+        <a href="#checkliste">Gratis-Checkliste</a>
+        <a href="#preis">Preis</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">🇨🇭 Für Bewerbungen in der Schweiz</span>
+          <h1>Klare Bewerbung. <span class="accent">Ohne leere Seite.</span></h1>
+          <p class="lead">Lebenslauf-Strukturen, Bewerbungsschreiben und Formulierungshilfen zum selbst Ausfüllen – besonders für Logistik, Reinigung, Bau, Gastronomie und Verkauf.</p>
+
+          <div class="hero-points" aria-label="Produktvorteile">
+            <div class="hero-point"><strong>8 Vorlagen</strong><span>3 Lebensläufe + 5 Schreiben</span></div>
+            <div class="hero-point"><strong>Sofort digital</strong><span>Nach Zahlung automatisch lieferbar</span></div>
+            <div class="hero-point"><strong>CHF 29</strong><span>Einmalig, kein Abo</span></div>
+          </div>
+
+          <div class="cta-row">
+            <button class="btn btn-primary js-buy" type="button">Paket für CHF 29 sichern →</button>
+            <a class="btn btn-secondary" href="#checkliste">Gratis Mini-Checkliste</a>
+          </div>
+          <p class="micro">Testversion: Der Zahlungslink wird vor dem Start mit Gumroad oder Stripe verbunden. Aktuell ist keine Zahlung aktiv.</p>
+        </div>
+
+        <aside class="preview-card" aria-label="Fiktives Beispiel eines Lebenslaufs">
+          <div class="preview-head">
+            <strong>Vorschau</strong>
+            <span class="badge">Fiktives Muster</span>
+          </div>
+          <div class="doc">
+            <h3>Anna Muster</h3>
+            <p class="role">Logistikmitarbeiterin · Luzern</p>
+            <h4>Kurzprofil</h4>
+            <p>Zuverlässige Mitarbeiterin mit Erfahrung in Kommissionierung, Verpackung und Warenkontrolle. Sorgfältige Arbeitsweise und flexibel bei Schichtarbeit.</p>
+            <h4>Berufserfahrung</h4>
+            <p><strong>Logistikmitarbeiterin, Beispiel AG</strong><br>2023–heute · Emmenbrücke</p>
+            <ul>
+              <li>Bestellungen kommissioniert und versandfertig verpackt</li>
+              <li>Wareneingänge kontrolliert und Abweichungen gemeldet</li>
+              <li>Arbeitsplatz sauber und sicher gehalten</li>
+            </ul>
+            <h4>Kenntnisse</h4>
+            <div class="skeleton mid"></div>
+            <div class="skeleton short"></div>
+          </div>
+          <p class="micro">Alle Namen und Angaben in den Beispielen sind erfunden und dienen nur zur Veranschaulichung.</p>
+        </aside>
+      </div>
+    </div>
+
+    <section id="inhalt">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Was du erhältst</div>
+          <h2>Alles Wichtige in einer Datei</h2>
+          <p>Keine Sammlung mit hundert fast gleichen Texten. Nur klare Vorlagen, die du mit deinen echten Angaben füllen kannst.</p>
+        </div>
+
+        <div class="grid grid-3">
+          <article class="card">
+            <div class="icon" aria-hidden="true">📄</div>
+            <h3>3 Lebenslauf-Strukturen</h3>
+            <p>Für erfahrene Bewerber, Quereinsteiger und Personen mit wenig Berufserfahrung.</p>
+            <ul>
+              <li>Klassisch und übersichtlich</li>
+              <li>Mit Kurzprofil und Kenntnissen</li>
+              <li>Für Lehrstelle oder ersten Job</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="icon" aria-hidden="true">✉️</div>
+            <h3>5 Bewerbungsschreiben</h3>
+            <p>Passende Ausgangstexte für häufig gesuchte Berufe in der Schweiz.</p>
+            <ul>
+              <li>Logistik und Reinigung</li>
+              <li>Bau und Gastronomie</li>
+              <li>Verkauf</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="icon" aria-hidden="true">🧭</div>
+            <h3>Checklisten & Sätze</h3>
+            <p>Hilfen, damit deine Unterlagen vollständig und verständlich werden.</p>
+            <ul>
+              <li>Vor dem Senden prüfen</li>
+              <li>Starke Formulierungen</li>
+              <li>Häufige Fehler vermeiden</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="beispiel" style="background:#fff;border-block:1px solid var(--line)">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Vorher / Nachher</div>
+          <h2>Aus allgemeinen Sätzen werden konkrete Angaben</h2>
+          <p>Die Vorlagen helfen dir, deine echte Erfahrung klar zu zeigen – ohne etwas zu erfinden.</p>
+        </div>
+
+        <div class="example">
+          <div class="tabs" role="tablist" aria-label="Beispiele nach Beruf">
+            <button class="tab" role="tab" aria-selected="true" data-example="logistik" type="button">Logistik</button>
+            <button class="tab" role="tab" aria-selected="false" data-example="reinigung" type="button">Reinigung</button>
+            <button class="tab" role="tab" aria-selected="false" data-example="verkauf" type="button">Verkauf</button>
+          </div>
+          <div class="example-body">
+            <div class="compare">
+              <div class="compare-box before">
+                <h3>❌ Zu allgemein</h3>
+                <p id="beforeText">„Ich habe im Lager gearbeitet und bin zuverlässig.“</p>
+              </div>
+              <div class="compare-box after">
+                <h3>✓ Klarer</h3>
+                <p id="afterText">„Ich kommissionierte Bestellungen, kontrollierte Wareneingänge und verpackte Ware versandfertig. Dabei arbeitete ich sorgfältig und hielt die Vorgaben zur Arbeitssicherheit ein.“</p>
+              </div>
+            </div>
+            <p class="micro" style="margin-top:16px">Fiktive Formulierung. Übernimm nur Aufgaben, die du wirklich gemacht hast.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="checkliste">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Kostenlose Vorschau</div>
+          <h2>Mini-Checkliste: Ist deine Bewerbung bereit?</h2>
+          <p>Tippe die Punkte an, die bei dir schon stimmen. Du siehst sofort, wo noch etwas fehlt.</p>
+        </div>
+
+        <div class="check-layout">
+          <div class="checklist" id="miniChecklist">
+            <label class="check-item"><input type="checkbox"><span><strong>Kontaktdaten aktuell</strong><span>Name, Ort, Telefon und E-Mail sind korrekt.</span></span></label>
+            <label class="check-item"><input type="checkbox"><span><strong>Zielberuf klar</strong><span>Im Lebenslauf steht, welche Arbeit du suchst.</span></span></label>
+            <label class="check-item"><input type="checkbox"><span><strong>Aufgaben konkret</strong><span>Nicht nur Jobtitel, sondern deine wichtigsten Tätigkeiten.</span></span></label>
+            <label class="check-item"><input type="checkbox"><span><strong>Schreiben angepasst</strong><span>Firma, Stelle und deine passende Erfahrung sind genannt.</span></span></label>
+            <label class="check-item"><input type="checkbox"><span><strong>Dateien sauber benannt</strong><span>Zum Beispiel: Lebenslauf_Vorname_Nachname.pdf</span></span></label>
+            <label class="check-item"><input type="checkbox"><span><strong>Nochmals gelesen</strong><span>Keine falschen Daten, Namen oder Daten.</span></span></label>
+          </div>
+
+          <aside class="score-card" aria-live="polite">
+            <div class="kicker" style="color:#8fc7ff">Dein Stand</div>
+            <div class="score"><span id="scoreValue">0</span>/6</div>
+            <div class="progress" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+            <p id="scoreText">Beginne oben mit dem ersten Punkt.</p>
+            <button class="btn btn-primary js-buy" type="button" style="width:100%">Alle Vorlagen für CHF 29</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:8px">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">So funktioniert es</div>
+          <h2>In drei Schritten zu deinen Unterlagen</h2>
+        </div>
+        <div class="grid grid-3 steps">
+          <article class="card step"><h3>Paket kaufen</h3><p>Online bezahlen. Die Datei wird danach automatisch bereitgestellt.</p></article>
+          <article class="card step"><h3>Vorlage wählen</h3><p>Passende Struktur und passendes Schreiben für deinen Beruf auswählen.</p></article>
+          <article class="card step"><h3>Eigene Angaben einsetzen</h3><p>Texte anpassen, prüfen, als PDF speichern und bewerben.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="preis" style="background:#fff;border-block:1px solid var(--line)">
+      <div class="wrap price-wrap">
+        <div>
+          <div class="kicker">Preis</div>
+          <h2>Einmal zahlen.<br>Immer wieder nutzen.</h2>
+          <p style="color:var(--muted);font-size:18px;max-width:620px">Das Paket ist für Menschen gemacht, die ihre Bewerbung selbst erstellen möchten, aber eine klare Vorlage und gute Formulierungen brauchen.</p>
+          <div class="notice">
+            <strong>Ehrlich gesagt:</strong> Dieses Produkt ist eine Vorlage zum selbst Ausfüllen. Es ist keine Stellenvermittlung, kein persönlicher Schreibservice und keine Garantie für ein Vorstellungsgespräch oder einen Job. Der Arbeitgeber entscheidet immer selbst.
+          </div>
+        </div>
+
+        <aside class="price-card">
+          <span class="badge">Digitales Paket</span>
+          <div class="price">CHF 29 <small>einmalig</small></div>
+          <ul>
+            <li>3 Lebenslauf-Strukturen</li>
+            <li>5 Bewerbungsschreiben</li>
+            <li>Checkliste vor dem Senden</li>
+            <li>Formulierungsbeispiele</li>
+            <li>Fehlerliste</li>
+            <li>Kein Abo</li>
+          </ul>
+          <button class="btn btn-primary js-buy" type="button">Jetzt Paket sichern</button>
+          <p class="micro" style="color:#cbd6ec">Platzhalter für Gumroad/Stripe. In dieser Testversion wird noch keine Zahlung ausgeführt.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Fragen</div>
+          <h2>Vor dem Kauf wissen</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Ist das ein persönlicher Bewerbungsservice?</summary>
+            <p>Nein. Du erhältst digitale Vorlagen und Anleitungen und füllst sie mit deinen eigenen Angaben aus.</p>
+          </details>
+          <details>
+            <summary>Garantiert das Paket einen Job?</summary>
+            <p>Nein. Niemand kann ehrlich einen Job garantieren. Das Paket hilft dir nur, deine Unterlagen klarer und vollständiger zu machen.</p>
+          </details>
+          <details>
+            <summary>Für welche Berufe ist es geeignet?</summary>
+            <p>Die Schreiben sind für Logistik, Reinigung, Bau, Gastronomie und Verkauf. Die Lebenslauf-Strukturen kannst du auch für andere Berufe anpassen.</p>
+          </details>
+          <details>
+            <summary>Darf ich Erfahrung erfinden, damit es besser aussieht?</summary>
+            <p>Nein. Schreibe nur echte Erfahrung, Ausbildung und Kenntnisse. Falsche Angaben können im Gespräch oder bei der Arbeit auffallen.</p>
+          </details>
+          <details>
+            <summary>Wie erhalte ich das Paket?</summary>
+            <p>Nach dem Start wird die Datei nach der Online-Zahlung automatisch über Gumroad oder Stripe bereitgestellt. In dieser Testversion ist der Zahlungslink noch ein Platzhalter.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:8px">
+      <div class="wrap">
+        <div class="final">
+          <h2>Bereit für eine klarere Bewerbung?</h2>
+          <p>Starte mit einer guten Struktur statt mit einer leeren Seite. Passe die Vorlage an deine echte Erfahrung an und sende deine Bewerbung mit mehr Sicherheit.</p>
+          <button class="btn js-buy" type="button">Bewerbungs-Paket für CHF 29</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div>
+        <strong style="color:var(--ink)">Bewerbungs-Paket Schweiz</strong><br>
+        Digitale Vorlagen zum selbst Ausfüllen.
+      </div>
+      <div>
+        Anbieter, Kontakt, Datenschutz, AGB und Widerrufs-/Rückerstattungsregeln werden vor dem öffentlichen Start ergänzt.<br>
+        Keine Stellenvermittlung. Keine Jobgarantie.
+      </div>
+    </div>
+  </footer>
+
+  <div class="sticky-cta" aria-label="Kaufbereich">
+    <div><strong>Bewerbungs-Paket</strong><span>CHF 29 · einmalig</span></div>
+    <button class="btn btn-primary js-buy" type="button">Sichern</button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const examples = {
+      logistik: {
+        before: '„Ich habe im Lager gearbeitet und bin zuverlässig.“',
+        after: '„Ich kommissionierte Bestellungen, kontrollierte Wareneingänge und verpackte Ware versandfertig. Dabei arbeitete ich sorgfältig und hielt die Vorgaben zur Arbeitssicherheit ein.“'
+      },
+      reinigung: {
+        before: '„Ich kann gut putzen und arbeite schnell.“',
+        after: '„Ich reinigte Büros, Sanitäranlagen und Aufenthaltsräume nach Reinigungsplan. Dabei achtete ich auf Hygiene, Materialpflege und eine zuverlässige Übergabe der Räume.“'
+      },
+      verkauf: {
+        before: '„Ich bin freundlich und kann verkaufen.“',
+        after: '„Ich beriet Kundinnen und Kunden, präsentierte die Ware übersichtlich und bediente die Kasse. Auch bei viel Betrieb blieb ich ruhig und hilfsbereit.“'
+      }
+    };
+
+    const tabs = document.querySelectorAll('[data-example]');
+    const beforeText = document.getElementById('beforeText');
+    const afterText = document.getElementById('afterText');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((item) => item.setAttribute('aria-selected', 'false'));
+        tab.setAttribute('aria-selected', 'true');
+        const example = examples[tab.dataset.example];
+        beforeText.textContent = example.before;
+        afterText.textContent = example.after;
+      });
+    });
+
+    const checks = [...document.querySelectorAll('#miniChecklist input[type="checkbox"]')];
+    const scoreValue = document.getElementById('scoreValue');
+    const progressBar = document.getElementById('progressBar');
+    const scoreText = document.getElementById('scoreText');
+
+    function updateScore() {
+      const done = checks.filter((check) => check.checked).length;
+      scoreValue.textContent = String(done);
+      progressBar.style.width = `${(done / checks.length) * 100}%`;
+
+      if (done === 0) scoreText.textContent = 'Beginne oben mit dem ersten Punkt.';
+      else if (done <= 2) scoreText.textContent = 'Guter Anfang. Die Vorlagen helfen dir bei den nächsten Punkten.';
+      else if (done <= 4) scoreText.textContent = 'Schon gut unterwegs. Prüfe jetzt besonders Aufgaben und Anpassung an die Stelle.';
+      else if (done === 5) scoreText.textContent = 'Fast bereit. Ein letzter sorgfältiger Check fehlt noch.';
+      else scoreText.textContent = 'Alle Punkte erfüllt. Lies die Unterlagen vor dem Senden noch einmal in Ruhe.';
+    }
+
+    checks.forEach((check) => check.addEventListener('change', updateScore));
+    updateScore();
+
+    const toast = document.getElementById('toast');
+    let toastTimer;
+
+    document.querySelectorAll('.js-buy').forEach((button) => {
+      button.addEventListener('click', () => {
+        toast.textContent = 'Testversion: Hier wird später der Gumroad- oder Stripe-Zahlungslink eingesetzt. Es wurde keine Zahlung gestartet.';
+        toast.classList.add('show');
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => toast.classList.remove('show'), 5200);
+      });
+    });
+  </script>
+</body>
+</html>

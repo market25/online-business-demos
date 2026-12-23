@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TerminRadar Demo – Termine retten statt Kunden bestrafen</title>
+<meta name="description" content="Interaktive Demo: Online-Buchung ohne Anzahlung, freundliche Erinnerungen, Warteliste und Dashboard für kleine Schweizer Salons.">
+<style>
+:root{--ink:#14213d;--muted:#5b6b82;--brand:#0a4bd6;--brand2:#073a9e;--mint:#e9f7ef;--green:#087f4f;--amber:#fff4d6;--red:#b42318;--line:#dbe4f0;--bg:#f5f8fc;--card:#fff;--radius:20px;--shadow:0 18px 45px rgba(20,33,61,.12)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+a{color:inherit}button,input,select{font:inherit}button{cursor:pointer}.wrap{width:min(1160px,100% - 32px);margin:auto}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topin{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 0}.logo{font-weight:900;font-size:21px;letter-spacing:-.03em}.logo span{color:var(--brand)}
+.nav{display:flex;gap:18px;font-size:14px;font-weight:700}.nav a{text-decoration:none;color:var(--muted)}.nav a:hover{color:var(--brand)}
+.demo-badge{background:var(--amber);border:1px solid #f2cf72;color:#6b4e00;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:800;white-space:nowrap}
+.hero{padding:64px 0 42px;background:radial-gradient(circle at 85% 10%,#dbeafe 0,transparent 34%),linear-gradient(180deg,#fff,#f5f8fc)}
+.eyebrow{color:var(--brand);font-weight:900;text-transform:uppercase;letter-spacing:.12em;font-size:12px}
+h1{font-size:clamp(38px,6vw,68px);line-height:.98;letter-spacing:-.055em;margin:14px 0 18px;max-width:850px}h2{font-size:clamp(28px,4vw,42px);line-height:1.05;letter-spacing:-.04em;margin:0 0 12px}h3{margin:0 0 8px;letter-spacing:-.02em}
+.lead{font-size:19px;color:var(--muted);max-width:760px;margin:0}.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:34px;align-items:center}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.btn{border:0;border-radius:14px;padding:14px 19px;font-weight:900;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.15s}.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 10px 24px rgba(10,75,214,.25)}.btn-primary:hover{background:var(--brand2)}.btn-ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}.btn-small{padding:9px 12px;border-radius:11px;font-size:14px}.btn-danger{background:#fff1f0;color:var(--red);border:1px solid #f3c2bd}
+.trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;color:var(--muted);font-size:14px;font-weight:700}
+.phone{background:#101828;color:#fff;border-radius:34px;padding:18px;box-shadow:var(--shadow);max-width:390px;justify-self:end;width:100%}.phone-screen{background:#fff;color:var(--ink);border-radius:24px;padding:20px;min-height:430px}
+.phone .mini{color:var(--muted);font-size:13px}.appointment{border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}.appointment strong{display:block}.pill{display:inline-flex;border-radius:999px;padding:3px 8px;font-size:12px;font-weight:800;background:var(--mint);color:var(--green)}.pill.warn{background:var(--amber);color:#7a5700}.pill.red{background:#fff1f0;color:var(--red)}
+section{padding:54px 0}.section-head{max-width:760px;margin-bottom:26px}.section-head p{color:var(--muted);font-size:17px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:0 8px 28px rgba(20,33,61,.05);min-width:0}
+.booking-layout>*,.grid2>*,.grid3>*,.calc>*,.hero-grid>*{min-width:0}.date-row{max-width:100%}
+.problem-icon{font-size:30px;margin-bottom:12px}.muted{color:var(--muted)}.small{font-size:13px}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}.field{margin-bottom:16px}label{display:block;font-weight:800;margin-bottom:7px}
+input,select{width:100%;border:1px solid #cbd6e6;border-radius:13px;padding:13px 14px;background:#fff;color:var(--ink);outline:none}input:focus,select:focus{border-color:var(--brand);box-shadow:0 0 0 4px rgba(10,75,214,.13)}
+input[type=range]{padding:0;accent-color:var(--brand)}.range-row{display:flex;justify-content:space-between;font-weight:800}
+.result{background:var(--ink);color:#fff;border-radius:var(--radius);padding:28px}.result .big{font-size:clamp(38px,5vw,58px);font-weight:950;letter-spacing:-.05em;line-height:1}.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}.result-box{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px}.result-box b{display:block;font-size:22px}
+.booking-layout{display:grid;grid-template-columns:1.35fr .65fr;gap:22px;align-items:start}.step{margin-bottom:28px}.step-title{display:flex;align-items:center;gap:10px;margin-bottom:14px}.step-num{width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:900;flex:0 0 auto}
+.choice-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.choice{border:2px solid var(--line);background:#fff;border-radius:16px;padding:16px;text-align:left;width:100%}.choice:hover{border-color:#9dbcf3}.choice.selected{border-color:var(--brand);background:#eef4ff;box-shadow:0 0 0 3px rgba(10,75,214,.1)}
+.choice strong{display:block;font-size:17px}.choice span{color:var(--muted);font-size:14px}.price{float:right;color:var(--brand);font-weight:950}
+.date-row{display:flex;gap:10px;overflow-x:auto;padding:3px 2px 12px;scrollbar-width:thin}.date-btn{min-width:76px;border:2px solid var(--line);background:#fff;border-radius:16px;padding:11px 8px;text-align:center}.date-btn.selected{border-color:var(--brand);background:#eef4ff}.date-btn small{display:block;color:var(--muted);font-weight:800;text-transform:uppercase}.date-btn b{font-size:20px}
+.time-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.time-btn{border:2px solid var(--line);background:#fff;border-radius:13px;padding:12px 6px;font-weight:900}.time-btn.selected{border-color:var(--brand);background:var(--brand);color:#fff}.time-btn:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.summary{position:sticky;top:86px}.summary-row{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}.summary-row span{color:var(--muted)}
+.notice{border-radius:16px;padding:16px;background:var(--amber);border:1px solid #f2cf72}.success{background:var(--mint);border:1px solid #a8dfc0;border-radius:16px;padding:18px}.error{color:var(--red);font-weight:800;min-height:24px}
+.check{display:flex;gap:11px;align-items:flex-start;font-weight:650}.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--brand);flex:0 0 auto}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}.metric{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}.metric span{color:var(--muted);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.05em}.metric b{display:block;font-size:32px;letter-spacing:-.04em;margin-top:4px}
+.booking-list{display:grid;gap:12px}.booking-item{display:grid;grid-template-columns:110px 1fr auto;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px}
+.booking-time{font-weight:950;font-size:18px}.booking-time small{display:block;color:var(--muted);font-weight:700}.booking-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.booking-actions select{width:auto;padding:9px 11px}
+.status{font-size:12px;font-weight:900;border-radius:999px;padding:4px 9px;background:#eef4ff;color:var(--brand)}.status.arrived{background:var(--mint);color:var(--green)}.status.cancelled,.status.noshow{background:#fff1f0;color:var(--red)}
+.price-list{display:grid;gap:0}.price-row{display:flex;justify-content:space-between;gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}.price-row:last-child{border-bottom:0}.price-row span{color:var(--muted)}
+.plan{position:relative}.plan.featured{border:2px solid var(--brand);box-shadow:var(--shadow)}.plan-price{font-size:46px;font-weight:950;letter-spacing:-.05em}.plan ul{padding-left:20px;color:var(--muted)}
+.settings-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.preview{background:#e7f6ec;border:1px solid #b9e3c8;border-radius:18px;padding:18px;white-space:pre-wrap}
+footer{background:#101828;color:#cbd5e1;padding:38px 0}.footer-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,90px);background:#101828;color:#fff;padding:14px 18px;border-radius:14px;font-weight:800;box-shadow:var(--shadow);transition:.25s;z-index:50;max-width:calc(100% - 32px);text-align:center}.toast.show{transform:translate(-50%,0)}
+@media(max-width:900px){.hero-grid,.booking-layout,.calc{grid-template-columns:1fr}.phone{justify-self:start}.grid3{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}.summary{position:static}.nav{display:none}}
+@media(max-width:560px){.wrap{width:calc(100% - 24px)}.hero{padding:42px 0 30px}section{padding:42px 0}.grid2,.choice-grid,.settings-grid{grid-template-columns:1fr}.time-grid{grid-template-columns:repeat(3,1fr)}.booking-item{grid-template-columns:1fr}.booking-actions{justify-content:flex-start}.result-grid{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.card{padding:19px}.demo-badge{display:none}h1{font-size:42px}.lead{font-size:17px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap topin">
+  <a class="logo" href="#start" style="text-decoration:none">Termin<span>Radar</span></a>
+  <nav class="nav"><a href="#rechner">Rechner</a><a href="#buchen">Buchung testen</a><a href="#dashboard">Dashboard</a><a href="#preise">Preise</a></nav>
+  <span class="demo-badge">Demo – keine echten Nachrichten</span>
+</div></header>
+
+<main id="start">
+<section class="hero"><div class="wrap hero-grid">
+  <div>
+    <div class="eyebrow">Für Barber, Coiffeure, Kosmetik & Nails</div>
+    <h1>Termine retten statt Kunden bestrafen.</h1>
+    <p class="lead">Kunden buchen online ohne Anzahlung. Freundliche Erinnerungen lassen sie mit einem Tipp bestätigen, verschieben oder absagen. Wird ein Platz frei, bietet die Warteliste ihn automatisch dem nächsten Kunden an.</p>
+    <div class="actions"><a class="btn btn-primary" href="#buchen">Buchung als Kunde testen</a><a class="btn btn-ghost" href="#rechner">Verlust berechnen</a></div>
+    <div class="trust"><span>✓ Keine App für Kunden</span><span>✓ Preisliste inklusive</span><span>✓ Keine Anzahlung als Standard</span><span>✓ Warteliste füllt freie Plätze</span><span>✓ Schweizer CHF-Preise</span></div>
+    <p class="small muted">Dies ist ein interaktiver Test-Prototyp. Es werden keine echten Termine, SMS oder WhatsApp-Nachrichten ausgelöst.</p>
+  </div>
+  <div class="phone" aria-label="Beispiel Dashboard"><div class="phone-screen">
+    <div class="mini">Heute im Salon</div><h3 id="phoneCompany">Barber Beispiel Luzern</h3>
+    <div class="appointment"><strong>09:00 · Herrenschnitt</strong><span class="mini">CHF 38 · 40 Min.</span><br><span class="pill">Termin bestätigt</span></div>
+    <div class="appointment"><strong>10:30 · Bart & Konturen</strong><span class="mini">CHF 25 · 25 Min.</span><br><span class="pill warn">Erinnerung: Bestätigen / Verschieben</span></div>
+    <div class="appointment"><strong>13:00 · Schnitt + Bart</strong><span class="mini">CHF 55 · 60 Min.</span><br><span class="pill">Warteliste aktiv</span></div>
+    <p class="mini">Ziel: Kunden einfach erinnern und freie Plätze schnell wieder füllen – ohne Drohung und ohne Anzahlung.</p>
+  </div></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Das echte Problem</div><h2>Weniger vergessen. Mehr gerettete Termine.</h2><p>Die meisten Kunden sind nicht böse – sie vergessen, sind krank oder schaffen es nicht. Einfaches Verschieben und eine Warteliste helfen mehr als Strafen.</p></div>
+  <div class="grid3">
+    <article class="card"><div class="problem-icon">🪑</div><h3>Leere Termine</h3><p class="muted">Kurzfristige Absagen lassen sich kaum neu füllen. Der Stuhl bleibt leer, die Fixkosten laufen weiter.</p></article>
+    <article class="card"><div class="problem-icon">💬</div><h3>WhatsApp-Chaos</h3><p class="muted">„Hast du morgen frei?“ – zehn Nachrichten für einen Termin. Online sehen Kunden nur freie Zeiten.</p></article>
+    <article class="card"><div class="problem-icon">🛡️</div><h3>Freundlich statt Strafe</h3><p class="muted">Erinnerung mit Bestätigen, Verschieben oder Absagen per einem Tipp. Warteliste füllt den freien Platz.</p></article>
+  </div>
+</div></section>
+
+<section id="rechner" style="background:#fff"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Termin-Rechner</div><h2>Was bringen gerettete Termine?</h2><p>Rechnung: leere Termine pro Woche × Durchschnittspreis × 46 Arbeitswochen.</p></div>
+  <div class="calc">
+    <div class="card">
+      <div class="field"><div class="range-row"><label for="emptyPerWeek">Leere / verpasste Termine pro Woche</label><output id="emptyOut">2</output></div><input id="emptyPerWeek" type="range" min="0" max="15" step="1" value="2"></div>
+      <div class="field"><label for="avgPrice">Durchschnittlicher Terminpreis (CHF)</label><input id="avgPrice" type="number" min="1" max="500" value="45"></div>
+      <div class="field"><label for="planSelect">Vergleich mit Abo</label><select id="planSelect"><option value="29">Solo – CHF 29/Monat</option><option value="49">Team – CHF 49/Monat</option></select></div>
+      <p class="muted small">Keine Garantie: Erinnerungen und Warteliste können nicht jeden Termin retten. Sie machen Absagen früher sichtbar und freie Plätze leichter füllbar.</p>
+    </div>
+    <div class="result" aria-live="polite">
+      <div>Verlorener Umsatz pro Jahr</div><div class="big" id="yearLoss">CHF 4’140</div>
+      <div class="result-grid">
+        <div class="result-box"><span>Pro Monat</span><b id="monthLoss">CHF 345</b></div>
+        <div class="result-box"><span>Abo pro Jahr</span><b id="yearPlan">CHF 348</b></div>
+        <div class="result-box"><span>Gerettete Termine / Monat für Break-even</span><b id="breakEven">0.7</b></div>
+        <div class="result-box"><span>Wenn 1 Termin/Woche gerettet wird</span><b id="savedYear">CHF 2’070</b></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="buchen"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Kunden-Buchungsflow</div><h2>So einfach bucht dein Kunde.</h2><p>Leistung, Person, Tag und Zeit wählen. Keine Anzahlung. Später einfach bestätigen, verschieben oder absagen.</p></div>
+  <div class="booking-layout">
+    <div class="card">
+      <div class="step"><div class="step-title"><span class="step-num">1</span><h3>Leistung wählen</h3></div><div id="serviceChoices" class="choice-grid"></div></div>
+      <div class="step"><div class="step-title"><span class="step-num">2</span><h3>Person wählen</h3></div><div id="staffChoices" class="choice-grid"></div></div>
+      <div class="step"><div class="step-title"><span class="step-num">3</span><h3>Datum wählen</h3></div><div id="dateChoices" class="date-row"></div></div>
+      <div class="step"><div class="step-title"><span class="step-num">4</span><h3>Freie Zeit wählen</h3></div><div id="timeChoices" class="time-grid"></div><p id="timeHint" class="muted small"></p></div>
+      <div class="step"><div class="step-title"><span class="step-num">5</span><h3>Deine Angaben</h3></div>
+        <div class="grid2">
+          <div class="field"><label for="customerName">Name</label><input id="customerName" autocomplete="name" placeholder="z. B. Luca Muster"></div>
+          <div class="field"><label for="customerPhone">Handy</label><input id="customerPhone" autocomplete="tel" inputmode="tel" placeholder="079 123 45 67"></div>
+        </div>
+        <div class="notice"><label class="check"><input id="acceptRules" type="checkbox"><span id="ruleText"></span></label></div>
+        <p id="bookingError" class="error" role="alert"></p>
+        <button id="confirmBooking" class="btn btn-primary" type="button">Demo-Buchung bestätigen</button>
+        <p class="small muted">Demo: Keine Anzahlung, keine Nachricht. Die Buchung wird nur in diesem Browser gespeichert.</p>
+      </div>
+      <div id="bookingSuccess"></div>
+      <div class="step" style="margin-top:28px"><div class="step-title"><span class="step-num">★</span><h3>Kein passender Termin? Warteliste</h3></div>
+        <p class="muted">Trage dich ein. Wird bei deiner gewählten Person ein Platz frei, erhältst du in der Demo ein Angebot im Dashboard.</p>
+        <div class="grid2"><div class="field"><label for="waitName">Name Warteliste</label><input id="waitName" placeholder="z. B. Nina Muster"></div><div class="field"><label for="waitPhone">Handy Warteliste</label><input id="waitPhone" inputmode="tel" placeholder="079 123 45 67"></div></div>
+        <button id="joinWaitlist" class="btn btn-ghost" type="button">Auf Warteliste setzen</button><p id="waitError" class="error"></p>
+      </div>
+    </div>
+    <aside class="card summary"><h3>Deine Buchung</h3><div id="bookingSummary"></div>
+      <h3 style="margin-top:24px">Erinnerung Vorschau</h3><div id="reminderPreview" class="preview"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button id="remindConfirm" class="btn btn-primary btn-small" type="button">✓ Bestätigen</button><button id="remindMove" class="btn btn-ghost btn-small" type="button">↔ Verschieben</button><button id="remindCancel" class="btn btn-ghost btn-small" type="button">Absagen</button></div>
+      <p class="small muted">Demo-Aktionen wirken auf die nächste kommende Buchung. Absagen löst ein Wartelisten-Angebot aus.</p>
+    </aside>
+  </div>
+</div></section>
+
+<section id="dashboard" style="background:#fff"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Inhaber-Dashboard</div><h2>Dein Tag auf einen Blick.</h2><p>Demo-Daten sind im Browser gespeichert. Bei einer Absage bietet die Warteliste den freien Platz an. No-show-Notizen bleiben nur intern.</p></div>
+  <div class="metrics">
+    <div class="metric"><span>Kommende Buchungen</span><b id="metricBookings">0</b></div>
+    <div class="metric"><span>Gebuchter Umsatz</span><b id="metricRevenue">CHF 0</b></div>
+    <div class="metric"><span>Warteliste</span><b id="metricWaitlist">0</b></div>
+    <div class="metric"><span>Offene Wartelisten-Angebote</span><b id="metricRisk">0</b><small class="muted" id="metricRiskText"></small></div>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">
+    <button id="loadExample" class="btn btn-ghost btn-small" type="button">Beispiel-Daten laden</button>
+    <button id="resetDemo" class="btn btn-danger btn-small" type="button">Demo zurücksetzen</button>
+  </div>
+  <h3 style="margin:26px 0 12px">Warteliste & freie Plätze</h3><div id="waitlistList" class="booking-list" style="margin-bottom:26px"></div>
+  <h3 style="margin:0 0 12px">Buchungen</h3><div id="bookingList" class="booking-list"></div>
+</div></section>
+
+<section><div class="wrap grid2">
+  <div class="card">
+    <div class="eyebrow">Einstellungen</div><h2>Deine Regeln.</h2><p class="muted">Änderungen wirken sofort auf Buchung, Preisliste und Dashboard.</p>
+    <div class="settings-grid">
+      <div class="field"><label for="companyName">Firma</label><input id="companyName"></div>
+      <div class="field"><label for="cancelHours">Gratis absagen bis Stunden vorher</label><input id="cancelHours" type="number" min="0" max="168"></div>
+      <div class="field"><label for="openTime">Öffnet</label><input id="openTime" type="time"></div>
+      <div class="field"><label for="closeTime">Schliesst</label><input id="closeTime" type="time"></div>
+      <div class="field"><label class="check"><input id="optionalDeposit" type="checkbox"><span>Optionale Anzahlung nur für sehr lange/teure Termine aktivieren (Standard: aus)</span></label><select id="depositType" disabled><option value="percent">Prozent vom Preis</option><option value="fixed">Fixer Betrag</option><option value="none">Keine Anzahlung</option></select></div>
+      <div class="field"><label for="depositValue">Optionaler Wert (% oder CHF)</label><input id="depositValue" type="number" min="0" max="100" disabled></div>
+      <div class="field"><label for="reminderHours">Erinnerung vor Termin</label><select id="reminderHours"><option value="24">24 Stunden vorher</option><option value="2">2 Stunden vorher</option><option value="24,2">24h und 2h vorher</option></select></div>
+    </div>
+    <button id="saveSettings" class="btn btn-primary" type="button">Einstellungen speichern</button>
+    <p class="small muted">Sonntag ist in dieser Demo geschlossen. Pausen, Ferien und mehrere Arbeitspläne wären nächste Ausbaustufe.</p>
+  </div>
+  <div class="card"><div class="eyebrow">Zusatz</div><h2>Preisliste inklusive.</h2><p class="muted">Die Preisliste kommt automatisch aus den buchbaren Leistungen. Kein separates Pflegen.</p><div id="priceList" class="price-list"></div></div>
+</div></section>
+
+<section id="preise" style="background:#fff"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Preisvorschlag zum Testen</div><h2>Ein geretteter Termin kann das Abo zahlen.</h2><p>Ob Firmen wirklich zahlen, muss der Markttest zeigen. Keine falschen Kunden, keine Garantie.</p></div>
+  <div class="grid2">
+    <article class="card plan featured"><h3>Solo</h3><div class="plan-price">CHF 29<span class="small muted">/Monat</span></div><ul><li>1 Person / 1 Kalender</li><li>Buchungsseite mit Preisliste</li><li>Buchung ohne Anzahlung</li><li>Erinnerungen mit Bestätigen / Verschieben / Absagen</li><li>Warteliste für freie Plätze</li><li>Google-Bewertungslink nach dem Termin (Demo)</li></ul><a class="btn btn-primary" href="#buchen">Demo testen</a></article>
+    <article class="card plan"><h3>Team</h3><div class="plan-price">CHF 49<span class="small muted">/Monat</span></div><ul><li>Bis 5 Personen / Kalender</li><li>Alles aus Solo</li><li>Team-Auslastung</li><li>Kundenliste und Wiederbuchung</li><li>Prioritäts-Support geplant</li></ul><a class="btn btn-ghost" href="#dashboard">Dashboard ansehen</a></article>
+  </div>
+  <div class="notice" style="margin-top:20px"><strong>Ehrliche Grenze:</strong> Echte Erinnerungen brauchen später Einwilligung und einen offiziellen Nachrichtenanbieter. Diese Demo sendet nichts und verlangt keine Anzahlung.</div>
+</div></section>
+</main>
+
+<footer><div class="wrap footer-grid"><div><strong style="color:#fff">TerminRadar Demo</strong><br>Test-Prototyp für kleine Schweizer Salons.</div><div>Keine echte Buchung · Keine Anzahlung · Keine Nachrichten<br>Daten bleiben lokal in diesem Browser.</div></div></footer>
+<div id="toast" class="toast" role="status"></div>
+
+<script>
+"use strict";
+const STORAGE_KEY="terminRettenDemoV2";
+const services=[
+ {id:"cut",name:"Herrenschnitt",duration:40,price:38,desc:"Waschen, Schnitt & Styling"},
+ {id:"beard",name:"Bart & Konturen",duration:25,price:25,desc:"Trimmen, Konturen, Pflege"},
+ {id:"combo",name:"Schnitt + Bart",duration:60,price:55,desc:"Komplett-Paket"},
+ {id:"color",name:"Farbe / Tönung",duration:90,price:85,desc:"Beratung inklusive"},
+ {id:"nails",name:"Nails Auffüllen",duration:60,price:65,desc:"Form, Farbe, Finish"},
+ {id:"brows",name:"Brows & Lashes",duration:45,price:49,desc:"Formen und Färben"}
+];
+const staff=[
+ {id:"durim",name:"Durim",role:"Barber / Inhaber"},
+ {id:"lea",name:"Lea",role:"Coiffeuse"},
+ {id:"mia",name:"Mia",role:"Kosmetik & Nails"}
+];
+function isoDate(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function addDays(n){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d}
+function defaultState(){
+ return {
+  settings:{company:"Barber Beispiel Luzern",open:"09:00",close:"18:00",optionalDeposit:false,depositType:"percent",depositValue:30,cancelHours:24,reminder:"24,2"},
+  bookings:[
+   {id:"seed1",serviceId:"cut",staffId:"durim",date:isoDate(addDays(0)),time:"10:00",name:"Luca Muster",phone:"079 111 22 33",status:"confirmed",depositPaid:false,deposit:0,price:38},
+   {id:"seed2",serviceId:"beard",staffId:"durim",date:isoDate(addDays(0)),time:"13:30",name:"Noah Beispiel",phone:"078 222 33 44",status:"confirmed",depositPaid:false,deposit:0,price:25},
+   {id:"seed3",serviceId:"combo",staffId:"lea",date:isoDate(addDays(1)),time:"09:00",name:"Sara Demo",phone:"076 333 44 55",status:"confirmed",depositPaid:false,deposit:0,price:55},
+   {id:"seed4",serviceId:"nails",staffId:"mia",date:isoDate(addDays(2)),time:"15:00",name:"Mia Kundin",phone:"079 444 55 66",status:"confirmed",depositPaid:false,deposit:0,price:65}
+  ],
+  waitlist:[
+   {id:"wait1",serviceId:"cut",staffId:"durim",date:isoDate(addDays(0)),name:"Nina Warteliste",phone:"079 555 66 77",status:"waiting",offer:null}
+  ]
+ };
+}
+let state=loadState();
+let selection={serviceId:"cut",staffId:"durim",date:isoDate(addDays(1)),time:""};
+const $=id=>document.getElementById(id);
+const chf=n=>"CHF "+Number(n||0).toLocaleString("de-CH",{minimumFractionDigits:Number.isInteger(n)?0:2,maximumFractionDigits:2});
+function loadState(){try{const raw=localStorage.getItem(STORAGE_KEY);if(raw){const parsed=JSON.parse(raw);if(parsed.settings&&Array.isArray(parsed.bookings)){if(!Array.isArray(parsed.waitlist))parsed.waitlist=[];if(parsed.settings.optionalDeposit===undefined)parsed.settings.optionalDeposit=false;return parsed}}}catch(e){}return defaultState()}
+function saveState(){localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}
+function el(tag,className,text){const n=document.createElement(tag);if(className)n.className=className;if(text!==undefined)n.textContent=text;return n}
+function serviceById(id){return services.find(s=>s.id===id)||services[0]}
+function staffById(id){return staff.find(s=>s.id===id)||staff[0]}
+function depositFor(price,service){const s=state.settings;if(!s.optionalDeposit||s.depositType==="none")return 0;if(service&&service.duration<90&&price<80)return 0;if(s.depositType==="fixed")return Math.min(price,Math.max(0,Number(s.depositValue)||0));return Math.round(price*(Math.max(0,Number(s.depositValue)||0)/100)*20)/20}
+function minutes(t){const p=t.split(":").map(Number);return p[0]*60+p[1]}
+function timeText(m){return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")}
+function overlaps(aStart,aEnd,bStart,bEnd){return aStart<bEnd&&bStart<aEnd}
+function isSlotFree(date,time,service,staffId){
+ const start=minutes(time),end=start+service.duration;
+ if(end>minutes(state.settings.close))return false;
+ const now=new Date();const slotDate=new Date(date+"T"+time+":00");if(slotDate<=now)return false;
+ return !state.bookings.some(b=>b.date===date&&b.staffId===staffId&&["confirmed","arrived"].includes(b.status)&&overlaps(start,end,minutes(b.time),minutes(b.time)+serviceById(b.serviceId).duration));
+}
+function formatDate(date){return new Intl.DateTimeFormat("de-CH",{weekday:"short",day:"2-digit",month:"2-digit",year:"numeric"}).format(new Date(date+"T12:00:00"))}
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
+
+function renderCalculator(){
+ const empty=Math.max(0,Number($("emptyPerWeek").value)||0),price=Math.max(0,Number($("avgPrice").value)||0),plan=Number($("planSelect").value)||29;
+ $("emptyOut").textContent=empty;
+ const year=empty*price*46;
+ $("yearLoss").textContent=chf(year);$("monthLoss").textContent=chf(Math.round(year/12));$("yearPlan").textContent=chf(plan*12);
+ $("breakEven").textContent=price>0?(plan/price).toFixed(1):"–";$("savedYear").textContent=chf(price*46);
+}
+function renderChoices(){
+ const sc=$("serviceChoices");sc.replaceChildren();
+ services.forEach(s=>{const b=el("button","choice"+(selection.serviceId===s.id?" selected":""));b.type="button";const p=el("span","price",chf(s.price));const title=el("strong","",s.name);const meta=el("span","",s.duration+" Min. · "+s.desc);b.append(p,title,meta);b.onclick=()=>{selection.serviceId=s.id;selection.time="";renderAll()};sc.append(b)});
+ const tc=$("staffChoices");tc.replaceChildren();
+ staff.forEach(p=>{const b=el("button","choice"+(selection.staffId===p.id?" selected":""));b.type="button";b.append(el("strong","",p.name),el("span","",p.role));b.onclick=()=>{selection.staffId=p.id;selection.time="";renderAll()};tc.append(b)});
+ const dc=$("dateChoices");dc.replaceChildren();
+ for(let i=0;i<14;i++){const d=addDays(i),iso=isoDate(d);const b=el("button","date-btn"+(selection.date===iso?" selected":""));b.type="button";b.append(el("small","",new Intl.DateTimeFormat("de-CH",{weekday:"short"}).format(d)),el("b","",String(d.getDate())),el("small","",new Intl.DateTimeFormat("de-CH",{month:"short"}).format(d)));b.onclick=()=>{selection.date=iso;selection.time="";renderAll()};dc.append(b)}
+ renderTimes();
+}
+function renderTimes(){
+ const wrap=$("timeChoices");wrap.replaceChildren();const service=serviceById(selection.serviceId);const d=new Date(selection.date+"T12:00:00");
+ if(d.getDay()===0){$("timeHint").textContent="Sonntag geschlossen. Bitte anderen Tag wählen.";return}
+ let free=0;
+ for(let m=minutes(state.settings.open);m+service.duration<=minutes(state.settings.close);m+=30){
+  const t=timeText(m),available=isSlotFree(selection.date,t,service,selection.staffId);if(available)free++;
+  const b=el("button","time-btn"+(selection.time===t?" selected":""),t);b.type="button";b.disabled=!available;b.onclick=()=>{selection.time=t;renderAll()};wrap.append(b);
+ }
+ $("timeHint").textContent=free?free+" freie Zeiten für "+staffById(selection.staffId).name+" am "+formatDate(selection.date)+". Belegte und vergangene Zeiten sind deaktiviert.":"Keine freie Zeit an diesem Tag. Bitte Person oder Datum wechseln.";
+}
+function ruleSentence(){
+ const s=state.settings,service=serviceById(selection.serviceId),dep=depositFor(service.price,service);
+ if(dep>0)return "Für diesen sehr langen/teuren Termin ist optional eine Anzahlung von "+chf(dep)+" vorgesehen. Du kannst bis "+s.cancelHours+" Stunden vorher gratis verschieben oder absagen.";
+ return "Keine Anzahlung. Du erhältst eine freundliche Erinnerung und kannst mit einem Tipp bestätigen, verschieben oder absagen. Bitte sage möglichst früh ab, damit jemand von der Warteliste den Platz nutzen kann.";
+}
+function renderSummary(){
+ const s=serviceById(selection.serviceId),dep=depositFor(s.price,s),box=$("bookingSummary");box.replaceChildren();
+ [["Firma",state.settings.company],["Leistung",s.name],["Dauer",s.duration+" Minuten"],["Person",staffById(selection.staffId).name],["Datum",formatDate(selection.date)],["Zeit",selection.time||"Bitte wählen"],["Preis",chf(s.price)],["Anzahlung",dep>0?chf(dep)+" (optional, langer/teurer Termin)":"Keine"],["Zu zahlen vor Ort",chf(s.price-dep)]].forEach(([k,v])=>{const r=el("div","summary-row");r.append(el("span","",k),el("strong","",v));box.append(r)});
+ $("ruleText").textContent=ruleSentence();
+ const rem=state.settings.reminder.split(",").map(h=>h+"h vorher").join(" und ");
+ $("reminderPreview").textContent="Hallo [Name] 👋 Erinnerung an deinen Termin bei "+state.settings.company+": "+s.name+" am "+formatDate(selection.date)+(selection.time?" um "+selection.time:"")+". Passt es noch? Tippe einfach auf Bestätigen, Verschieben oder Absagen. Falls du absagst, bieten wir den Platz jemandem von der Warteliste an. Erinnerung: "+rem+". (Demo, wird nicht gesendet)";
+ $("phoneCompany").textContent=state.settings.company;
+}
+function renderPriceList(){
+ const box=$("priceList");box.replaceChildren();
+ services.forEach(s=>{const r=el("div","price-row");const left=el("div");left.append(el("strong","",s.name),document.createElement("br"),el("span","",s.duration+" Min. · "+s.desc));r.append(left,el("strong","",chf(s.price)));box.append(r)});
+}
+function upcomingBookings(){const today=isoDate(new Date());return state.bookings.filter(b=>b.date>=today&&["confirmed","arrived"].includes(b.status)).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))}
+function renderDashboard(){
+ const upcoming=upcomingBookings(),revenue=upcoming.reduce((sum,b)=>sum+Number(b.price||0),0),waiting=state.waitlist.filter(w=>w.status==="waiting"),offers=state.waitlist.filter(w=>w.status==="offered");
+ $("metricBookings").textContent=upcoming.length;$("metricRevenue").textContent=chf(revenue);$("metricWaitlist").textContent=waiting.length;
+ $("metricRisk").textContent=offers.length;$("metricRiskText").textContent=offers.length?"freier Platz wartet auf Antwort":"kein offenes Angebot";
+ const list=$("bookingList");list.replaceChildren();
+ const sorted=[...state.bookings].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+ if(!sorted.length){list.append(el("div","card","Noch keine Buchungen. Lade Beispiel-Daten oder teste den Buchungsflow."));return}
+ sorted.forEach(b=>{
+  const s=serviceById(b.serviceId),item=el("article","booking-item");
+  const when=el("div","booking-time",b.time);when.append(el("small","",formatDate(b.date)));
+  const info=el("div");const title=el("strong","",b.name+" · "+s.name);const noShowCount=state.bookings.filter(x=>x.status==="noshow"&&(x.phone===b.phone||x.name.toLowerCase()===b.name.toLowerCase())).length;
+  const meta=el("div","muted small",staffById(b.staffId).name+" · "+s.duration+" Min. · "+chf(b.price)+" · keine Anzahlung · "+b.phone+(noShowCount>=2?" · Intern: "+noShowCount+"× No-show – nächste Buchung persönlich bestätigen":""));
+  const status=el("span","status "+b.status,{confirmed:"Bestätigt",arrived:"Erschienen",cancelled:"Abgesagt",noshow:"No-show"}[b.status]||b.status);
+  info.append(title,document.createElement("br"),status,meta);
+  const actions=el("div","booking-actions");
+  const select=document.createElement("select");select.setAttribute("aria-label","Status ändern");
+  [["confirmed","Bestätigt"],["arrived","Erschienen"],["cancelled","Abgesagt"],["noshow","No-show"]].forEach(([v,label])=>{const o=el("option","",label);o.value=v;o.selected=b.status===v;select.append(o)});
+  select.onchange=()=>{const old=b.status;b.status=select.value;if(old!=="cancelled"&&b.status==="cancelled")offerWaitlist(b);saveState();renderAll();toast("Status gespeichert: "+select.options[select.selectedIndex].text)};
+  const depBtn=el("button","btn btn-ghost btn-small",b.status==="arrived"?"Google-Bewertung senden (Demo)":"Erinnerung senden (Demo)");depBtn.type="button";depBtn.onclick=()=>toast(b.status==="arrived"?"Demo: Freundlicher Google-Bewertungslink würde jetzt gesendet.":"Demo: Erinnerung mit Bestätigen / Verschieben / Absagen würde jetzt gesendet.");
+  const del=el("button","btn btn-danger btn-small","Löschen");del.type="button";del.onclick=()=>{state.bookings=state.bookings.filter(x=>x.id!==b.id);saveState();renderAll();toast("Buchung gelöscht. Zeit ist wieder frei.")};
+  actions.append(select,depBtn,del);item.append(when,info,actions);list.append(item);
+ });
+}
+function offerWaitlist(cancelled){
+ const candidate=state.waitlist.find(w=>w.status==="waiting"&&w.staffId===cancelled.staffId&&w.date===cancelled.date)||state.waitlist.find(w=>w.status==="waiting"&&w.staffId===cancelled.staffId);
+ if(!candidate)return false;
+ candidate.status="offered";candidate.offer={serviceId:cancelled.serviceId,staffId:cancelled.staffId,date:cancelled.date,time:cancelled.time,price:cancelled.price};
+ toast("Freier Platz wurde der Warteliste angeboten: "+candidate.name);
+ return true;
+}
+function renderWaitlist(){
+ const list=$("waitlistList");if(!list)return;list.replaceChildren();
+ if(!state.waitlist.length){list.append(el("div","card","Warteliste leer. Trage oben einen Kunden ein, dann sage eine Buchung ab."));return}
+ state.waitlist.forEach(w=>{
+  const item=el("article","booking-item");const when=el("div","booking-time",w.offer?w.offer.time:"Wartet");when.append(el("small","",formatDate(w.offer?w.offer.date:w.date)));
+  const info=el("div");info.append(el("strong","",w.name+" · "+serviceById(w.offer?w.offer.serviceId:w.serviceId).name),document.createElement("br"),el("span","status "+(w.status==="offered"?"":w.status==="accepted"?"arrived":""),{waiting:"Auf Warteliste",offered:"Freier Platz angeboten",accepted:"Platz angenommen",declined:"Abgelehnt"}[w.status]||w.status),el("div","muted small",staffById(w.staffId).name+" · "+w.phone+(w.status==="offered"?" · Demo-Nachricht: Passt dir "+formatDate(w.offer.date)+" um "+w.offer.time+"?":"")));
+  const actions=el("div","booking-actions");
+  if(w.status==="offered"){
+   const yes=el("button","btn btn-primary btn-small","Platz annehmen");yes.type="button";yes.onclick=()=>{const svc=serviceById(w.offer.serviceId);state.bookings.push({id:"b"+Date.now(),serviceId:svc.id,staffId:w.offer.staffId,date:w.offer.date,time:w.offer.time,name:w.name,phone:w.phone,status:"confirmed",depositPaid:false,deposit:0,price:svc.price});w.status="accepted";saveState();renderAll();toast("Warteliste hat den freien Platz gefüllt ✓")};
+   const no=el("button","btn btn-ghost btn-small","Ablehnen");no.type="button";no.onclick=()=>{const offer=w.offer;w.status="declined";w.offer=null;offerWaitlist({staffId:offer.staffId,date:offer.date,time:offer.time,serviceId:offer.serviceId,price:offer.price});saveState();renderAll()};
+   actions.append(yes,no);
+  }
+  const del=el("button","btn btn-danger btn-small","Entfernen");del.type="button";del.onclick=()=>{state.waitlist=state.waitlist.filter(x=>x.id!==w.id);saveState();renderAll()};
+  actions.append(del);item.append(when,info,actions);list.append(item);
+ });
+}
+function fillSettings(){
+ $("companyName").value=state.settings.company;$("openTime").value=state.settings.open;$("closeTime").value=state.settings.close;
+ $("optionalDeposit").checked=!!state.settings.optionalDeposit;$("depositType").value=state.settings.depositType;$("depositValue").value=state.settings.depositValue;$("depositType").disabled=!state.settings.optionalDeposit;$("depositValue").disabled=!state.settings.optionalDeposit;$("cancelHours").value=state.settings.cancelHours;$("reminderHours").value=state.settings.reminder;
+}
+function renderAll(){renderCalculator();renderChoices();renderSummary();renderPriceList();renderDashboard();renderWaitlist()}
+
+$("emptyPerWeek").addEventListener("input",renderCalculator);$("avgPrice").addEventListener("input",renderCalculator);$("planSelect").addEventListener("change",renderCalculator);
+$("confirmBooking").addEventListener("click",()=>{
+ const name=$("customerName").value.trim(),phone=$("customerPhone").value.trim(),digits=phone.replace(/\D/g,""),error=$("bookingError");error.textContent="";
+ if(!selection.time){error.textContent="Bitte zuerst eine freie Zeit wählen.";return}
+ if(name.length<2){error.textContent="Bitte Namen eingeben.";return}
+ if(digits.length<9){error.textContent="Bitte gültige Handy-Nummer eingeben.";return}
+ if(!$("acceptRules").checked){error.textContent="Bitte freundliche Terminregel bestätigen.";return}
+ const service=serviceById(selection.serviceId);
+ if(!isSlotFree(selection.date,selection.time,service,selection.staffId)){error.textContent="Diese Zeit ist inzwischen belegt. Bitte andere Zeit wählen.";selection.time="";renderAll();return}
+ const dep=depositFor(service.price,service);
+ const booking={id:"b"+Date.now(),serviceId:service.id,staffId:selection.staffId,date:selection.date,time:selection.time,name,phone,status:"confirmed",depositPaid:false,deposit:dep,price:service.price};
+ state.bookings.push(booking);saveState();
+ const success=$("bookingSuccess");success.replaceChildren();const box=el("div","success");
+ box.append(el("h3","","Demo-Buchung bestätigt ✓"),el("p","",name+", "+service.name+" bei "+staffById(selection.staffId).name+" am "+formatDate(selection.date)+" um "+selection.time+"."),el("p","",dep>0?"Optionale Anzahlung für diesen langen/teuren Termin: "+chf(dep)+" (Demo, nicht bezahlt).":"Keine Anzahlung. Du bekommst eine freundliche Erinnerung mit Bestätigen / Verschieben / Absagen."),el("p","small muted","Erinnerung und Bestätigung würden im echten Produkt erst nach Einwilligung und über einen offiziellen Anbieter gesendet. Nach dem Termin kann ein Google-Bewertungslink folgen."));
+ success.append(box);selection.time="";$("acceptRules").checked=false;renderAll();toast("Demo-Buchung gespeichert.");
+});
+$("saveSettings").addEventListener("click",()=>{
+ const open=$("openTime").value||"09:00",close=$("closeTime").value||"18:00";
+ if(minutes(close)<=minutes(open)){toast("Schliesszeit muss nach Öffnungszeit liegen.");return}
+ state.settings={company:$("companyName").value.trim()||"Mein Salon",open,close,optionalDeposit:$("optionalDeposit").checked,depositType:$("depositType").value,depositValue:Number($("depositValue").value)||0,cancelHours:Math.max(0,Number($("cancelHours").value)||0),reminder:$("reminderHours").value};
+ selection.time="";saveState();renderAll();toast("Einstellungen gespeichert.");
+});
+$("loadExample").addEventListener("click",()=>{state=defaultState();saveState();fillSettings();selection={serviceId:"cut",staffId:"durim",date:isoDate(addDays(1)),time:""};$("bookingSuccess").replaceChildren();renderAll();toast("Beispiel-Daten geladen.")});
+$("resetDemo").addEventListener("click",()=>{localStorage.removeItem(STORAGE_KEY);state=defaultState();state.bookings=[];state.waitlist=[];saveState();fillSettings();selection.time="";$("bookingSuccess").replaceChildren();renderAll();toast("Demo zurückgesetzt. Buchungen gelöscht.")});
+
+$("optionalDeposit").addEventListener("change",e=>{$("depositType").disabled=!e.target.checked;$("depositValue").disabled=!e.target.checked});
+$("joinWaitlist").addEventListener("click",()=>{
+ const name=$("waitName").value.trim(),phone=$("waitPhone").value.trim(),err=$("waitError");err.textContent="";
+ if(name.length<2){err.textContent="Bitte Namen für Warteliste eingeben.";return}
+ if(phone.replace(/\D/g,"").length<9){err.textContent="Bitte gültige Handy-Nummer eingeben.";return}
+ state.waitlist.push({id:"wait"+Date.now(),serviceId:selection.serviceId,staffId:selection.staffId,date:selection.date,name,phone,status:"waiting",offer:null});
+ saveState();renderAll();toast("Auf Warteliste gesetzt. Bei Absage wird der Platz angeboten.");
+});
+function nextBooking(){return upcomingBookings()[0]}
+$("remindConfirm").addEventListener("click",()=>{const b=nextBooking();toast(b?"Demo: "+b.name+" hat den Termin bestätigt ✓":"Keine kommende Buchung für Demo.")});
+$("remindMove").addEventListener("click",()=>{document.getElementById("buchen").scrollIntoView({behavior:"smooth"});toast("Demo: Kunde wählt einfach eine neue freie Zeit.")});
+$("remindCancel").addEventListener("click",()=>{const b=nextBooking();if(!b){toast("Keine kommende Buchung für Demo.");return}b.status="cancelled";const offered=offerWaitlist(b);saveState();renderAll();toast(offered?"Termin abgesagt. Warteliste hat ein Angebot erhalten.":"Termin abgesagt. Platz ist wieder frei.")});
+saveState();fillSettings();renderAll();
+</script>
+</body>
+</html>
