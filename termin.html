@@ -142,7 +142,7 @@ footer{background:#101828;color:#cbd5e1;padding:38px 0}.footer-grid{display:flex
 </div></section>
 
 <section id="dashboard" style="background:#fff"><div class="wrap">
-  <div class="section-head"><div class="eyebrow">Inhaber-Dashboard</div><h2>Dein Tag auf einen Blick.</h2><p>Demo-Daten sind im Browser gespeichert. Bei einer Absage bietet die Warteliste den freien Platz an. No-show-Notizen bleiben nur intern.</p></div>
+  <div class="section-head"><div class="eyebrow">Inhaber-Dashboard</div><h2>Dein Tag auf einen Blick.</h2><p>Pilot-Modus: Erinnerungen kostenlos manuell senden. Knopf tippen, WhatsApp oder SMS öffnet mit fertigem Text, senden und danach als gesendet markieren. Keine Nachrichtenkosten und kein Anbieter-Konto.</p></div>
   <div class="metrics">
     <div class="metric"><span>Kommende Buchungen</span><b id="metricBookings">0</b></div>
     <div class="metric"><span>Gebuchter Umsatz</span><b id="metricRevenue">CHF 0</b></div>
@@ -153,7 +153,7 @@ footer{background:#101828;color:#cbd5e1;padding:38px 0}.footer-grid{display:flex
     <button id="loadExample" class="btn btn-ghost btn-small" type="button">Beispiel-Daten laden</button>
     <button id="resetDemo" class="btn btn-danger btn-small" type="button">Demo zurücksetzen</button>
   </div>
-  <h3 style="margin:26px 0 12px">Warteliste & freie Plätze</h3><div id="waitlistList" class="booking-list" style="margin-bottom:26px"></div>
+  <h3 style="margin:26px 0 12px">Jetzt manuell erinnern</h3><div id="manualQueue" class="booking-list" style="margin-bottom:26px"></div><h3 style="margin:26px 0 12px">Warteliste & freie Plätze</h3><div id="waitlistList" class="booking-list" style="margin-bottom:26px"></div>
   <h3 style="margin:0 0 12px">Buchungen</h3><div id="bookingList" class="booking-list"></div>
 </div></section>
 
@@ -274,7 +274,7 @@ function ruleSentence(){
  return "Keine Anzahlung. Du erhältst eine freundliche Erinnerung und kannst mit einem Tipp bestätigen, verschieben oder absagen. Bitte sage möglichst früh ab, damit jemand von der Warteliste den Platz nutzen kann.";
 }
 function normalizePhone(phone){let d=String(phone||"").replace(/\D/g,"");if(d.startsWith("0041"))d=d.slice(2);else if(d.startsWith("0"))d="41"+d.slice(1);return d}
-function reminderText(name,serviceId,staffId,date,time){return "Hallo "+(name||"")+" 👋 Erinnerung an deinen Termin bei "+state.settings.company+": "+serviceById(serviceId).name+" bei "+staffById(staffId).name+" am "+formatDate(date)+(time?" um "+time:"")+". Passt es noch? Antworte einfach mit BESTÄTIGEN, VERSCHIEBEN oder ABSAGEN. Falls du absagst, bieten wir den Platz jemandem von der Warteliste an. Keine Anzahlung. (Test-Nachricht)"}
+function reminderText(name,serviceId,staffId,date,time){return "Hallo "+(name||"")+" 👋 Erinnerung an deinen Termin bei "+state.settings.company+": "+serviceById(serviceId).name+" bei "+staffById(staffId).name+" am "+formatDate(date)+(time?" um "+time:"")+". Passt es noch? Antworte einfach mit BESTÄTIGEN, VERSCHIEBEN oder ABSAGEN. Falls du absagst, bieten wir den Platz jemandem von der Warteliste an. Keine Anzahlung."}
 function testLinks(phone,text){const d=normalizePhone(phone),enc=encodeURIComponent(text);return{whatsapp:"https://wa.me/"+d+"?text="+enc,sms:"sms:+"+d+"?&body="+enc,valid:d.length>=11}}
 function updateTestLinks(){const phone=$("customerPhone").value.trim(),name=$("customerName").value.trim();const links=testLinks(phone,reminderText(name||"[Name]",selection.serviceId,selection.staffId,selection.date,selection.time));const wa=$("testWhatsapp"),sms=$("testSms");if(!wa||!sms)return;wa.href=links.valid?links.whatsapp:"#";sms.href=links.valid?links.sms:"#";wa.onclick=links.valid?null:e=>{e.preventDefault();toast("Bitte zuerst deine gültige Handy-Nummer oben eingeben.")};sms.onclick=links.valid?null:e=>{e.preventDefault();toast("Bitte zuerst deine gültige Handy-Nummer oben eingeben.")}}
 function renderSummary(){
@@ -289,6 +289,10 @@ function renderPriceList(){
  const box=$("priceList");box.replaceChildren();
  services.forEach(s=>{const r=el("div","price-row");const left=el("div");left.append(el("strong","",s.name),document.createElement("br"),el("span","",s.duration+" Min. · "+s.desc));r.append(left,el("strong","",chf(s.price)));box.append(r)});
 }
+function waitlistText(w){return "Hallo "+w.name+" 👋 Bei "+state.settings.company+" ist ein Platz frei geworden: "+serviceById(w.offer.serviceId).name+" bei "+staffById(w.offer.staffId).name+" am "+formatDate(w.offer.date)+" um "+w.offer.time+". Passt dir das? Antworte einfach mit JA oder NEIN. Keine Anzahlung."}
+function messageButtons(phone,text,markLabel,onMark){const links=testLinks(phone,text),row=el("div");row.style.cssText="display:flex;gap:8px;flex-wrap:wrap";const wa=el("a","btn btn-primary btn-small","WhatsApp öffnen");wa.href=links.whatsapp;wa.target="_blank";wa.rel="noopener";const sms=el("a","btn btn-ghost btn-small","SMS öffnen");sms.href=links.sms;const mark=el("button","btn btn-ghost btn-small",markLabel);mark.type="button";mark.onclick=onMark;row.append(wa,sms,mark);return row}
+function appointmentDate(b){return new Date(b.date+"T"+b.time+":00")}
+function renderManualQueue(){const box=$("manualQueue");if(!box)return;box.replaceChildren();const now=new Date(),limit=new Date(now.getTime()+36*60*60*1000);const due=upcomingBookings().filter(b=>appointmentDate(b)>now&&appointmentDate(b)<=limit&&!b.reminderSentAt);const offers=state.waitlist.filter(w=>w.status==="offered"&&!w.offerSentAt);if(!due.length&&!offers.length){box.append(el("div","card","Alles erledigt ✓ Keine Erinnerung in den nächsten 36 Stunden offen und kein Wartelisten-Angebot wartet."));return}due.forEach(b=>{const item=el("article","booking-item");const when=el("div","booking-time",b.time);when.append(el("small","",formatDate(b.date)));const info=el("div");info.append(el("strong","",b.name+" · "+serviceById(b.serviceId).name),document.createElement("br"),el("span","status","Erinnerung offen"),el("div","muted small",staffById(b.staffId).name+" · "+b.phone));const actions=el("div","booking-actions");actions.append(messageButtons(b.phone,reminderText(b.name,b.serviceId,b.staffId,b.date,b.time),"Als gesendet markieren",()=>{b.reminderSentAt=new Date().toISOString();saveState();renderAll();toast("Erinnerung als gesendet markiert ✓")}));item.append(when,info,actions);box.append(item)});offers.forEach(w=>{const item=el("article","booking-item");const when=el("div","booking-time",w.offer.time);when.append(el("small","",formatDate(w.offer.date)));const info=el("div");info.append(el("strong","",w.name+" · Warteliste"),document.createElement("br"),el("span","status","Freier Platz anbieten"),el("div","muted small",serviceById(w.offer.serviceId).name+" · "+w.phone));const actions=el("div","booking-actions");actions.append(messageButtons(w.phone,waitlistText(w),"Angebot gesendet markieren",()=>{w.offerSentAt=new Date().toISOString();saveState();renderAll();toast("Wartelisten-Angebot als gesendet markiert ✓")}));item.append(when,info,actions);box.append(item)})}
 function upcomingBookings(){const today=isoDate(new Date());return state.bookings.filter(b=>b.date>=today&&["confirmed","arrived"].includes(b.status)).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))}
 function renderDashboard(){
  const upcoming=upcomingBookings(),revenue=upcoming.reduce((sum,b)=>sum+Number(b.price||0),0),waiting=state.waitlist.filter(w=>w.status==="waiting"),offers=state.waitlist.filter(w=>w.status==="offered");
@@ -301,16 +305,16 @@ function renderDashboard(){
   const s=serviceById(b.serviceId),item=el("article","booking-item");
   const when=el("div","booking-time",b.time);when.append(el("small","",formatDate(b.date)));
   const info=el("div");const title=el("strong","",b.name+" · "+s.name);const noShowCount=state.bookings.filter(x=>x.status==="noshow"&&(x.phone===b.phone||x.name.toLowerCase()===b.name.toLowerCase())).length;
-  const meta=el("div","muted small",staffById(b.staffId).name+" · "+s.duration+" Min. · "+chf(b.price)+" · keine Anzahlung · "+b.phone+(noShowCount>=2?" · Intern: "+noShowCount+"× No-show – nächste Buchung persönlich bestätigen":""));
+  const meta=el("div","muted small",staffById(b.staffId).name+" · "+s.duration+" Min. · "+chf(b.price)+" · keine Anzahlung · "+b.phone+(b.reminderSentAt?" · Erinnerung gesendet ✓":"")+(noShowCount>=2?" · Intern: "+noShowCount+"× No-show – nächste Buchung persönlich bestätigen":""));
   const status=el("span","status "+b.status,{confirmed:"Bestätigt",arrived:"Erschienen",cancelled:"Abgesagt",noshow:"No-show"}[b.status]||b.status);
   info.append(title,document.createElement("br"),status,meta);
   const actions=el("div","booking-actions");
   const select=document.createElement("select");select.setAttribute("aria-label","Status ändern");
   [["confirmed","Bestätigt"],["arrived","Erschienen"],["cancelled","Abgesagt"],["noshow","No-show"]].forEach(([v,label])=>{const o=el("option","",label);o.value=v;o.selected=b.status===v;select.append(o)});
   select.onchange=()=>{const old=b.status;b.status=select.value;if(old!=="cancelled"&&b.status==="cancelled")offerWaitlist(b);saveState();renderAll();toast("Status gespeichert: "+select.options[select.selectedIndex].text)};
-  const depBtn=el("button","btn btn-ghost btn-small",b.status==="arrived"?"Google-Bewertung senden (Demo)":"Test-WhatsApp öffnen");depBtn.type="button";depBtn.onclick=()=>{if(b.status==="arrived"){toast("Demo: Freundlicher Google-Bewertungslink würde jetzt gesendet.");return}const links=testLinks(b.phone,reminderText(b.name,b.serviceId,b.staffId,b.date,b.time));window.open(links.whatsapp,"_blank","noopener")};
+  const depBtn=el("button","btn btn-ghost btn-small","Google-Bewertung (Demo)");depBtn.type="button";depBtn.onclick=()=>toast("Demo: Freundlicher Google-Bewertungslink würde später gesendet.");
   const del=el("button","btn btn-danger btn-small","Löschen");del.type="button";del.onclick=()=>{state.bookings=state.bookings.filter(x=>x.id!==b.id);saveState();renderAll();toast("Buchung gelöscht. Zeit ist wieder frei.")};
-  actions.append(select,depBtn,del);item.append(when,info,actions);list.append(item);
+  actions.append(select);if(b.status==="confirmed")actions.append(messageButtons(b.phone,reminderText(b.name,b.serviceId,b.staffId,b.date,b.time),b.reminderSentAt?"Erinnerung gesendet ✓":"Als gesendet markieren",()=>{b.reminderSentAt=b.reminderSentAt?null:new Date().toISOString();saveState();renderAll()}));if(b.status==="arrived")actions.append(depBtn);actions.append(del);item.append(when,info,actions);list.append(item);
  });
 }
 function offerWaitlist(cancelled){
@@ -330,7 +334,7 @@ function renderWaitlist(){
   if(w.status==="offered"){
    const yes=el("button","btn btn-primary btn-small","Platz annehmen");yes.type="button";yes.onclick=()=>{const svc=serviceById(w.offer.serviceId);state.bookings.push({id:"b"+Date.now(),serviceId:svc.id,staffId:w.offer.staffId,date:w.offer.date,time:w.offer.time,name:w.name,phone:w.phone,status:"confirmed",depositPaid:false,deposit:0,price:svc.price});w.status="accepted";saveState();renderAll();toast("Warteliste hat den freien Platz gefüllt ✓")};
    const no=el("button","btn btn-ghost btn-small","Ablehnen");no.type="button";no.onclick=()=>{const offer=w.offer;w.status="declined";w.offer=null;offerWaitlist({staffId:offer.staffId,date:offer.date,time:offer.time,serviceId:offer.serviceId,price:offer.price});saveState();renderAll()};
-   actions.append(yes,no);
+   actions.append(messageButtons(w.phone,waitlistText(w),w.offerSentAt?"Angebot gesendet ✓":"Angebot gesendet markieren",()=>{w.offerSentAt=w.offerSentAt?null:new Date().toISOString();saveState();renderAll()}),yes,no);
   }
   const del=el("button","btn btn-danger btn-small","Entfernen");del.type="button";del.onclick=()=>{state.waitlist=state.waitlist.filter(x=>x.id!==w.id);saveState();renderAll()};
   actions.append(del);item.append(when,info,actions);list.append(item);
@@ -340,7 +344,7 @@ function fillSettings(){
  $("companyName").value=state.settings.company;$("openTime").value=state.settings.open;$("closeTime").value=state.settings.close;
  $("optionalDeposit").checked=!!state.settings.optionalDeposit;$("depositType").value=state.settings.depositType;$("depositValue").value=state.settings.depositValue;$("depositType").disabled=!state.settings.optionalDeposit;$("depositValue").disabled=!state.settings.optionalDeposit;$("cancelHours").value=state.settings.cancelHours;$("reminderHours").value=state.settings.reminder;
 }
-function renderAll(){renderCalculator();renderChoices();renderSummary();renderPriceList();renderDashboard();renderWaitlist()}
+function renderAll(){renderCalculator();renderChoices();renderSummary();renderPriceList();renderDashboard();renderManualQueue();renderWaitlist()}
 
 $("customerPhone").addEventListener("input",updateTestLinks);$("customerName").addEventListener("input",updateTestLinks);$("emptyPerWeek").addEventListener("input",renderCalculator);$("avgPrice").addEventListener("input",renderCalculator);$("planSelect").addEventListener("change",renderCalculator);
 $("confirmBooking").addEventListener("click",()=>{
