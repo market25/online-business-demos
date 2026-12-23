@@ -67,7 +67,7 @@ footer{background:#101828;color:#cbd5e1;padding:38px 0}.footer-grid{display:flex
     <p class="lead">Kunden buchen online ohne Anzahlung. Freundliche Erinnerungen lassen sie mit einem Tipp bestätigen, verschieben oder absagen. Wird ein Platz frei, bietet die Warteliste ihn automatisch dem nächsten Kunden an.</p>
     <div class="actions"><a class="btn btn-primary" href="#buchen">Buchung als Kunde testen</a><a class="btn btn-ghost" href="#rechner">Verlust berechnen</a></div>
     <div class="trust"><span>✓ Keine App für Kunden</span><span>✓ Preisliste inklusive</span><span>✓ Keine Anzahlung als Standard</span><span>✓ Warteliste füllt freie Plätze</span><span>✓ Schweizer CHF-Preise</span></div>
-    <p class="small muted">Dies ist ein interaktiver Test-Prototyp. Es werden keine echten Termine, SMS oder WhatsApp-Nachrichten ausgelöst.</p>
+    <p class="small muted">Dies ist ein interaktiver Test-Prototyp. Nichts wird automatisch gesendet. Mit den Test-Knöpfen kannst du eine echte WhatsApp- oder SMS-Erinnerung an deine eingegebene Nummer öffnen und selbst absenden.</p>
   </div>
   <div class="phone" aria-label="Beispiel Dashboard"><div class="phone-screen">
     <div class="mini">Heute im Salon</div><h3 id="phoneCompany">Barber Beispiel Luzern</h3>
@@ -124,7 +124,7 @@ footer{background:#101828;color:#cbd5e1;padding:38px 0}.footer-grid{display:flex
         <div class="notice"><label class="check"><input id="acceptRules" type="checkbox"><span id="ruleText"></span></label></div>
         <p id="bookingError" class="error" role="alert"></p>
         <button id="confirmBooking" class="btn btn-primary" type="button">Demo-Buchung bestätigen</button>
-        <p class="small muted">Demo: Keine Anzahlung, keine Nachricht. Die Buchung wird nur in diesem Browser gespeichert.</p>
+        <p class="small muted">Demo: Keine Anzahlung. Buchung und Nummer bleiben nur in diesem Browser. Danach kannst du eine Test-Erinnerung per WhatsApp oder SMS an deine Nummer öffnen.</p>
       </div>
       <div id="bookingSuccess"></div>
       <div class="step" style="margin-top:28px"><div class="step-title"><span class="step-num">★</span><h3>Kein passender Termin? Warteliste</h3></div>
@@ -136,7 +136,7 @@ footer{background:#101828;color:#cbd5e1;padding:38px 0}.footer-grid{display:flex
     <aside class="card summary"><h3>Deine Buchung</h3><div id="bookingSummary"></div>
       <h3 style="margin-top:24px">Erinnerung Vorschau</h3><div id="reminderPreview" class="preview"></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button id="remindConfirm" class="btn btn-primary btn-small" type="button">✓ Bestätigen</button><button id="remindMove" class="btn btn-ghost btn-small" type="button">↔ Verschieben</button><button id="remindCancel" class="btn btn-ghost btn-small" type="button">Absagen</button></div>
-      <p class="small muted">Demo-Aktionen wirken auf die nächste kommende Buchung. Absagen löst ein Wartelisten-Angebot aus.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><a id="testWhatsapp" class="btn btn-primary btn-small" href="#" target="_blank" rel="noopener">Test-WhatsApp an meine Nummer</a><a id="testSms" class="btn btn-ghost btn-small" href="#">Test-SMS an meine Nummer</a></div><p class="small muted">Nummer oben eingeben, dann Knopf tippen. WhatsApp oder SMS öffnet mit fertigem Text. Du tippst nur noch auf Senden. Demo-Aktionen wirken auf die nächste kommende Buchung. Absagen löst ein Wartelisten-Angebot aus.</p>
     </aside>
   </div>
 </div></section>
@@ -181,7 +181,7 @@ footer{background:#101828;color:#cbd5e1;padding:38px 0}.footer-grid{display:flex
     <article class="card plan featured"><h3>Solo</h3><div class="plan-price">CHF 29<span class="small muted">/Monat</span></div><ul><li>1 Person / 1 Kalender</li><li>Buchungsseite mit Preisliste</li><li>Buchung ohne Anzahlung</li><li>Erinnerungen mit Bestätigen / Verschieben / Absagen</li><li>Warteliste für freie Plätze</li><li>Google-Bewertungslink nach dem Termin (Demo)</li></ul><a class="btn btn-primary" href="#buchen">Demo testen</a></article>
     <article class="card plan"><h3>Team</h3><div class="plan-price">CHF 49<span class="small muted">/Monat</span></div><ul><li>Bis 5 Personen / Kalender</li><li>Alles aus Solo</li><li>Team-Auslastung</li><li>Kundenliste und Wiederbuchung</li><li>Prioritäts-Support geplant</li></ul><a class="btn btn-ghost" href="#dashboard">Dashboard ansehen</a></article>
   </div>
-  <div class="notice" style="margin-top:20px"><strong>Ehrliche Grenze:</strong> Echte Erinnerungen brauchen später Einwilligung und einen offiziellen Nachrichtenanbieter. Diese Demo sendet nichts und verlangt keine Anzahlung.</div>
+  <div class="notice" style="margin-top:20px"><strong>Ehrliche Grenze:</strong> Automatische Erinnerungen brauchen später Einwilligung und einen offiziellen Nachrichtenanbieter. Diese Demo sendet nichts automatisch; Test-Nachrichten öffnest und sendest du selbst. Keine Anzahlung.</div>
 </div></section>
 </main>
 
@@ -273,13 +273,17 @@ function ruleSentence(){
  if(dep>0)return "Für diesen sehr langen/teuren Termin ist optional eine Anzahlung von "+chf(dep)+" vorgesehen. Du kannst bis "+s.cancelHours+" Stunden vorher gratis verschieben oder absagen.";
  return "Keine Anzahlung. Du erhältst eine freundliche Erinnerung und kannst mit einem Tipp bestätigen, verschieben oder absagen. Bitte sage möglichst früh ab, damit jemand von der Warteliste den Platz nutzen kann.";
 }
+function normalizePhone(phone){let d=String(phone||"").replace(/\D/g,"");if(d.startsWith("0041"))d=d.slice(2);else if(d.startsWith("0"))d="41"+d.slice(1);return d}
+function reminderText(name,serviceId,staffId,date,time){return "Hallo "+(name||"")+" 👋 Erinnerung an deinen Termin bei "+state.settings.company+": "+serviceById(serviceId).name+" bei "+staffById(staffId).name+" am "+formatDate(date)+(time?" um "+time:"")+". Passt es noch? Antworte einfach mit BESTÄTIGEN, VERSCHIEBEN oder ABSAGEN. Falls du absagst, bieten wir den Platz jemandem von der Warteliste an. Keine Anzahlung. (Test-Nachricht)"}
+function testLinks(phone,text){const d=normalizePhone(phone),enc=encodeURIComponent(text);return{whatsapp:"https://wa.me/"+d+"?text="+enc,sms:"sms:+"+d+"?&body="+enc,valid:d.length>=11}}
+function updateTestLinks(){const phone=$("customerPhone").value.trim(),name=$("customerName").value.trim();const links=testLinks(phone,reminderText(name||"[Name]",selection.serviceId,selection.staffId,selection.date,selection.time));const wa=$("testWhatsapp"),sms=$("testSms");if(!wa||!sms)return;wa.href=links.valid?links.whatsapp:"#";sms.href=links.valid?links.sms:"#";wa.onclick=links.valid?null:e=>{e.preventDefault();toast("Bitte zuerst deine gültige Handy-Nummer oben eingeben.")};sms.onclick=links.valid?null:e=>{e.preventDefault();toast("Bitte zuerst deine gültige Handy-Nummer oben eingeben.")}}
 function renderSummary(){
  const s=serviceById(selection.serviceId),dep=depositFor(s.price,s),box=$("bookingSummary");box.replaceChildren();
  [["Firma",state.settings.company],["Leistung",s.name],["Dauer",s.duration+" Minuten"],["Person",staffById(selection.staffId).name],["Datum",formatDate(selection.date)],["Zeit",selection.time||"Bitte wählen"],["Preis",chf(s.price)],["Anzahlung",dep>0?chf(dep)+" (optional, langer/teurer Termin)":"Keine"],["Zu zahlen vor Ort",chf(s.price-dep)]].forEach(([k,v])=>{const r=el("div","summary-row");r.append(el("span","",k),el("strong","",v));box.append(r)});
  $("ruleText").textContent=ruleSentence();
  const rem=state.settings.reminder.split(",").map(h=>h+"h vorher").join(" und ");
- $("reminderPreview").textContent="Hallo [Name] 👋 Erinnerung an deinen Termin bei "+state.settings.company+": "+s.name+" am "+formatDate(selection.date)+(selection.time?" um "+selection.time:"")+". Passt es noch? Tippe einfach auf Bestätigen, Verschieben oder Absagen. Falls du absagst, bieten wir den Platz jemandem von der Warteliste an. Erinnerung: "+rem+". (Demo, wird nicht gesendet)";
- $("phoneCompany").textContent=state.settings.company;
+ $("reminderPreview").textContent="Hallo [Name] 👋 Erinnerung an deinen Termin bei "+state.settings.company+": "+s.name+" am "+formatDate(selection.date)+(selection.time?" um "+selection.time:"")+". Passt es noch? Tippe einfach auf Bestätigen, Verschieben oder Absagen. Falls du absagst, bieten wir den Platz jemandem von der Warteliste an. Erinnerung: "+rem+".";
+ $("phoneCompany").textContent=state.settings.company;updateTestLinks();
 }
 function renderPriceList(){
  const box=$("priceList");box.replaceChildren();
@@ -304,7 +308,7 @@ function renderDashboard(){
   const select=document.createElement("select");select.setAttribute("aria-label","Status ändern");
   [["confirmed","Bestätigt"],["arrived","Erschienen"],["cancelled","Abgesagt"],["noshow","No-show"]].forEach(([v,label])=>{const o=el("option","",label);o.value=v;o.selected=b.status===v;select.append(o)});
   select.onchange=()=>{const old=b.status;b.status=select.value;if(old!=="cancelled"&&b.status==="cancelled")offerWaitlist(b);saveState();renderAll();toast("Status gespeichert: "+select.options[select.selectedIndex].text)};
-  const depBtn=el("button","btn btn-ghost btn-small",b.status==="arrived"?"Google-Bewertung senden (Demo)":"Erinnerung senden (Demo)");depBtn.type="button";depBtn.onclick=()=>toast(b.status==="arrived"?"Demo: Freundlicher Google-Bewertungslink würde jetzt gesendet.":"Demo: Erinnerung mit Bestätigen / Verschieben / Absagen würde jetzt gesendet.");
+  const depBtn=el("button","btn btn-ghost btn-small",b.status==="arrived"?"Google-Bewertung senden (Demo)":"Test-WhatsApp öffnen");depBtn.type="button";depBtn.onclick=()=>{if(b.status==="arrived"){toast("Demo: Freundlicher Google-Bewertungslink würde jetzt gesendet.");return}const links=testLinks(b.phone,reminderText(b.name,b.serviceId,b.staffId,b.date,b.time));window.open(links.whatsapp,"_blank","noopener")};
   const del=el("button","btn btn-danger btn-small","Löschen");del.type="button";del.onclick=()=>{state.bookings=state.bookings.filter(x=>x.id!==b.id);saveState();renderAll();toast("Buchung gelöscht. Zeit ist wieder frei.")};
   actions.append(select,depBtn,del);item.append(when,info,actions);list.append(item);
  });
@@ -338,7 +342,7 @@ function fillSettings(){
 }
 function renderAll(){renderCalculator();renderChoices();renderSummary();renderPriceList();renderDashboard();renderWaitlist()}
 
-$("emptyPerWeek").addEventListener("input",renderCalculator);$("avgPrice").addEventListener("input",renderCalculator);$("planSelect").addEventListener("change",renderCalculator);
+$("customerPhone").addEventListener("input",updateTestLinks);$("customerName").addEventListener("input",updateTestLinks);$("emptyPerWeek").addEventListener("input",renderCalculator);$("avgPrice").addEventListener("input",renderCalculator);$("planSelect").addEventListener("change",renderCalculator);
 $("confirmBooking").addEventListener("click",()=>{
  const name=$("customerName").value.trim(),phone=$("customerPhone").value.trim(),digits=phone.replace(/\D/g,""),error=$("bookingError");error.textContent="";
  if(!selection.time){error.textContent="Bitte zuerst eine freie Zeit wählen.";return}
@@ -351,7 +355,8 @@ $("confirmBooking").addEventListener("click",()=>{
  const booking={id:"b"+Date.now(),serviceId:service.id,staffId:selection.staffId,date:selection.date,time:selection.time,name,phone,status:"confirmed",depositPaid:false,deposit:dep,price:service.price};
  state.bookings.push(booking);saveState();
  const success=$("bookingSuccess");success.replaceChildren();const box=el("div","success");
- box.append(el("h3","","Demo-Buchung bestätigt ✓"),el("p","",name+", "+service.name+" bei "+staffById(selection.staffId).name+" am "+formatDate(selection.date)+" um "+selection.time+"."),el("p","",dep>0?"Optionale Anzahlung für diesen langen/teuren Termin: "+chf(dep)+" (Demo, nicht bezahlt).":"Keine Anzahlung. Du bekommst eine freundliche Erinnerung mit Bestätigen / Verschieben / Absagen."),el("p","small muted","Erinnerung und Bestätigung würden im echten Produkt erst nach Einwilligung und über einen offiziellen Anbieter gesendet. Nach dem Termin kann ein Google-Bewertungslink folgen."));
+ box.append(el("h3","","Demo-Buchung bestätigt ✓"),el("p","",name+", "+service.name+" bei "+staffById(selection.staffId).name+" am "+formatDate(selection.date)+" um "+selection.time+"."),el("p","",dep>0?"Optionale Anzahlung für diesen langen/teuren Termin: "+chf(dep)+" (Demo, nicht bezahlt).":"Keine Anzahlung. Du bekommst eine freundliche Erinnerung mit Bestätigen / Verschieben / Absagen."),el("p","small muted","Teste jetzt die Erinnerung an deine eigene Nummer. Im echten Produkt würden Nachrichten erst nach Einwilligung und über einen offiziellen Anbieter automatisch gesendet."));
+ const links=testLinks(phone,reminderText(name,service.id,selection.staffId,selection.date,selection.time));const row=el("div");row.style.cssText="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px";const wa=el("a","btn btn-primary btn-small","Test-WhatsApp an meine Nummer");wa.href=links.whatsapp;wa.target="_blank";wa.rel="noopener";const sms=el("a","btn btn-ghost btn-small","Test-SMS an meine Nummer");sms.href=links.sms;row.append(wa,sms);box.append(row);
  success.append(box);selection.time="";$("acceptRules").checked=false;renderAll();toast("Demo-Buchung gespeichert.");
 });
 $("saveSettings").addEventListener("click",()=>{
