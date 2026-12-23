@@ -58,7 +58,7 @@ input[type=range]{padding:0;accent-color:var(--brand)}.range-row{display:flex;ju
 footer{background:#101828;color:#cbd5e1;padding:38px 0}.footer-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,90px);background:#101828;color:#fff;padding:14px 18px;border-radius:14px;font-weight:800;box-shadow:var(--shadow);transition:.25s;z-index:50;max-width:calc(100% - 32px);text-align:center}.toast.show{transform:translate(-50%,0)}
 @media(max-width:900px){.hero-grid,.booking-layout,.calc{grid-template-columns:1fr}.phone{justify-self:start}.grid3{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}.summary{position:static}.nav{display:none}}
-@media(max-width:560px){.wrap{width:calc(100% - 24px)}.hero{padding:42px 0 30px}section{padding:42px 0}.grid2,.choice-grid,.settings-grid{grid-template-columns:1fr}.time-grid{grid-template-columns:repeat(3,1fr)}.booking-item{grid-template-columns:1fr}.booking-actions{justify-content:flex-start}.result-grid{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.card{padding:19px}.demo-badge{display:none}h1{font-size:42px}.lead{font-size:17px}}
+.mobile-cta{display:none}@media(max-width:560px){body{padding-bottom:76px}.mobile-cta{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:40;background:var(--brand);color:#fff;text-decoration:none;font-weight:950;border-radius:16px;padding:16px;align-items:center;justify-content:center;box-shadow:0 14px 34px rgba(10,75,214,.35)}.actions .btn,#confirmBooking{width:100%}.toast{bottom:92px}.wrap{width:calc(100% - 24px)}.hero{padding:42px 0 30px}section{padding:42px 0}.grid2,.choice-grid,.settings-grid{grid-template-columns:1fr}.time-grid{grid-template-columns:repeat(3,1fr)}.booking-item{grid-template-columns:1fr}.booking-actions{justify-content:flex-start}.result-grid{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.card{padding:19px}.demo-badge{display:none}h1{font-size:42px}.lead{font-size:17px}}
 </style>
 </head>
 <body>
@@ -74,9 +74,9 @@ footer{background:#101828;color:#cbd5e1;padding:38px 0}.footer-grid{display:flex
     <div class="eyebrow">Für Barber, Coiffeure, Kosmetik & Nails</div>
     <h1>Termine retten statt Kunden bestrafen.</h1>
     <p class="lead">Kunden buchen online ohne Anzahlung. Freundliche Erinnerungen lassen sie mit einem Tipp bestätigen, verschieben oder absagen. Wird ein Platz frei, bietet die Warteliste ihn automatisch dem nächsten Kunden an.</p>
-    <div class="actions"><a class="btn btn-primary" href="#buchen">Buchung als Kunde testen</a><a class="btn btn-ghost" href="#rechner">Verlust berechnen</a></div>
-    <div class="trust"><span>✓ Keine App für Kunden</span><span>✓ Preisliste inklusive</span><span>✓ Keine Anzahlung als Standard</span><span>✓ Warteliste füllt freie Plätze</span><span>✓ Schweizer CHF-Preise</span></div>
-    <p class="small muted">Dies ist ein interaktiver Test-Prototyp. Nichts wird automatisch gesendet. Mit den Test-Knöpfen kannst du eine echte WhatsApp- oder SMS-Erinnerung an deine eingegebene Nummer öffnen und selbst absenden.</p>
+    <div class="actions"><a class="btn btn-primary" href="#preise">14 Tage Pilot gratis – CHF 29/Monat</a><a class="btn btn-ghost" href="#buchen">Buchung als Kunde testen</a></div>
+    <div class="trust"><span>✓ 14 Tage gratis testen</span><span>✓ Keine Kreditkarte</span><span>✓ Keine Einrichtungsgebühr im Pilot</span><span>✓ 0% Provision</span><span>✓ Monatlich kündbar</span><span>✓ Keine Anzahlung als Standard</span></div>
+    <p class="small muted">Ehrlich: Dies ist eine Demo mit Beispiel-Salon. Nichts wird automatisch gesendet. Im Pilot richten wir Leistungen, Preise und Zeiten mit dir ein; Erinnerungen sendest du zuerst kostenlos manuell per WhatsApp/SMS.</p>
   </div>
   <div class="phone" aria-label="Beispiel Dashboard"><div class="phone-screen">
     <div class="mini">Heute im Salon</div><h3 id="phoneCompany">Barber Beispiel Luzern</h3>
@@ -185,18 +185,18 @@ footer{background:#101828;color:#cbd5e1;padding:38px 0}.footer-grid{display:flex
 </div></section>
 
 <section id="preise" style="background:#fff"><div class="wrap">
-  <div class="section-head"><div class="eyebrow">Preisvorschlag zum Testen</div><h2>Ein geretteter Termin kann das Abo zahlen.</h2><p>Ob Firmen wirklich zahlen, muss der Markttest zeigen. Keine falschen Kunden, keine Garantie.</p></div>
+  <div class="section-head"><div class="eyebrow">Pilot für die ersten 5 Salons</div><h2>14 Tage gratis. Danach nur weiter, wenn du Ja sagst.</h2><p>Keine Kreditkarte, keine Einrichtungsgebühr, keine automatische Verlängerung. Wir richten Leistungen, Preise, Öffnungszeiten und Personen mit dir ein. Danach CHF 29 Solo oder CHF 49 Team, monatlich kündbar, 0% Provision.</p></div>
   <div class="grid2">
-    <article class="card plan featured"><h3>Solo</h3><div class="plan-price">CHF 29<span class="small muted">/Monat</span></div><ul><li>1 Person / 1 Kalender</li><li>Buchungsseite mit Preisliste</li><li>Buchung ohne Anzahlung</li><li>Erinnerungen mit Bestätigen / Verschieben / Absagen</li><li>Warteliste für freie Plätze</li><li>Google-Bewertungslink nach dem Termin (Demo)</li></ul><a class="btn btn-primary" href="#buchen">Demo testen</a></article>
-    <article class="card plan"><h3>Team</h3><div class="plan-price">CHF 49<span class="small muted">/Monat</span></div><ul><li>Bis 5 Personen / Kalender</li><li>Alles aus Solo</li><li>Team-Auslastung</li><li>Kundenliste und Wiederbuchung</li><li>Prioritäts-Support geplant</li></ul><a class="btn btn-ghost" href="#dashboard">Dashboard ansehen</a></article>
+    <article class="card plan featured"><h3>Solo</h3><div class="plan-price">CHF 29<span class="small muted">/Monat</span></div><ul><li>1 Person / 1 Kalender</li><li>Buchungsseite mit Preisliste</li><li>Buchung ohne Anzahlung</li><li>Erinnerungen mit Bestätigen / Verschieben / Absagen</li><li>Warteliste für freie Plätze</li><li>Google-Bewertungslink nach dem Termin (Demo)</li></ul><a class="btn btn-primary" href="https://www.instagram.com/terminklar.schweiz/" target="_blank" rel="noopener">Pilot gratis anfragen</a><p class="small muted">Schreib uns auf Instagram: Salon + Ort. Antwort ohne Verkaufsdruck.</p></article>
+    <article class="card plan"><h3>Team</h3><div class="plan-price">CHF 49<span class="small muted">/Monat</span></div><ul><li>Bis 5 Personen / Kalender</li><li>Alles aus Solo</li><li>Team-Auslastung</li><li>Kundenliste und Wiederbuchung</li><li>Prioritäts-Support geplant</li></ul><a class="btn btn-ghost" href="https://www.instagram.com/terminklar.schweiz/" target="_blank" rel="noopener">Pilot gratis anfragen</a><p class="small muted">Schreib uns auf Instagram: Salon + Ort.</p></article>
   </div>
-  <div class="notice" style="margin-top:20px"><strong>Ehrliche Grenze:</strong> Automatische Erinnerungen brauchen später Einwilligung und einen offiziellen Nachrichtenanbieter. Diese Demo sendet nichts automatisch; Test-Nachrichten öffnest und sendest du selbst. Keine Anzahlung.</div>
+  <div class="notice" style="margin-top:20px"><strong>Ehrliche Grenze:</strong> Im Pilot sind Erinnerungen manuell und kostenlos – kein Anbieter-Konto, keine Nachrichtenkosten. Automatische Erinnerungen brauchen später Einwilligung und einen offiziellen Anbieter. Keine Garantie, dass jeder Kunde erscheint. Keine Anzahlung als Standard.</div>
 </div></section>
 </main>
 
-<footer><div class="wrap footer-grid"><div><strong style="color:#fff">TerminKlar Schweiz</strong><br>Test-Prototyp für kleine Schweizer Salons.</div><div>Keine echte Buchung · Keine Anzahlung · Keine Nachrichten<br>Daten bleiben lokal in diesem Browser.</div>
+<footer><div class="wrap footer-grid"><div><strong style="color:#fff">TerminKlar Schweiz</strong><br>Test-Prototyp für kleine Schweizer Salons.</div><div>Demo-Buchung · Keine Anzahlung · Keine automatischen Nachrichten<br>Daten bleiben lokal in diesem Browser.</div>
 <div><strong style="color:#fff">Mehr erfahren</strong><br><a href="buchungssystem-coiffeur-schweiz.html">Buchungssystem Coiffeur Schweiz</a><br><a href="terminsoftware-barber-schweiz.html">Terminsoftware Barber Schweiz</a><br><a href="no-show-vermeiden-salon.html">No-show im Salon vermeiden</a></div></div></footer>
-<div id="toast" class="toast" role="status"></div>
+<a class="mobile-cta" href="#preise">14 Tage Pilot gratis testen</a><div id="toast" class="toast" role="status"></div>
 
 <script>
 "use strict";
@@ -210,7 +210,7 @@ const services=[
  {id:"brows",name:"Brows & Lashes",duration:45,price:49,desc:"Formen und Färben"}
 ];
 const staff=[
- {id:"durim",name:"Durim",role:"Barber / Inhaber"},
+ {id:"durim",name:"Alex",role:"Barber / Inhaber (Beispiel)"},
  {id:"lea",name:"Lea",role:"Coiffeuse"},
  {id:"mia",name:"Mia",role:"Kosmetik & Nails"}
 ];
