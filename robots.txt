@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://market25.github.io/online-business-demos/sitemap.xml
