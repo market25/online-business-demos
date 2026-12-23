@@ -17,6 +17,7 @@
 <meta name="twitter:image" content="https://market25.github.io/online-business-demos/terminklar-og.png">
 <link rel="icon" type="image/png" href="favicon.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "TerminKlar Schweiz", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://market25.github.io/online-business-demos/termin.html", "description": "Online-Termine ohne Anzahlung für Barber, Coiffeure, Kosmetik und Nails in der Schweiz. Erinnerung, Verschieben, Absagen und Warteliste.", "offers": [{"@type": "Offer", "name": "Solo", "price": "29", "priceCurrency": "CHF", "description": "1 Person / 1 Kalender, monatlich kündbar, 14 Tage Pilot gratis"}, {"@type": "Offer", "name": "Team", "price": "49", "priceCurrency": "CHF", "description": "Bis 5 Personen / Kalender, monatlich kündbar, 14 Tage Pilot gratis"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Was kostet der Pilot?", "acceptedAnswer": {"@type": "Answer", "text": "Die ersten 14 Tage sind gratis: keine Kreditkarte, keine Einrichtungsgebühr und keine automatische Verlängerung. Danach geht es nur mit ausdrücklichem Ja weiter – CHF 29 pro Monat Solo oder CHF 49 pro Monat Team, monatlich kündbar."}}, {"@type": "Question", "name": "Gibt es Provision auf Buchungen?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. TerminKlar nimmt 0% Provision."}}, {"@type": "Question", "name": "Müssen Kunden eine Anzahlung zahlen?", "acceptedAnswer": {"@type": "Answer", "text": "Nein, als Standard nicht. Kunden werden freundlich erinnert und können einfach bestätigen, verschieben oder absagen."}}, {"@type": "Question", "name": "Sind die Erinnerungen automatisch?", "acceptedAnswer": {"@type": "Answer", "text": "Im Pilot noch nicht. Erinnerungen werden kostenlos manuell per WhatsApp- oder SMS-Link gesendet. Automatische Erinnerungen wären später nur mit Einwilligung und über einen offiziellen Anbieter möglich."}}, {"@type": "Question", "name": "Garantiert TerminKlar weniger No-shows?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Erinnerungen und Warteliste helfen, Absagen früher zu sehen und freie Plätze leichter wieder zu füllen."}}, {"@type": "Question", "name": "Wie starte ich den Pilot?", "acceptedAnswer": {"@type": "Answer", "text": "Auf Instagram Salon + Ort an @terminklar.schweiz schreiben. Leistungen, Preise, Öffnungszeiten und Personen werden gemeinsam eingerichtet, danach 14 Tage gratis testen."}}]}</script>
 <style>
 :root{--ink:#14213d;--muted:#5b6b82;--brand:#0a4bd6;--brand2:#073a9e;--mint:#e9f7ef;--green:#087f4f;--amber:#fff4d6;--red:#b42318;--line:#dbe4f0;--bg:#f5f8fc;--card:#fff;--radius:20px;--shadow:0 18px 45px rgba(20,33,61,.12)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
@@ -58,6 +59,7 @@ input[type=range]{padding:0;accent-color:var(--brand)}.range-row{display:flex;ju
 .price-list{display:grid;gap:0}.price-row{display:flex;justify-content:space-between;gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}.price-row:last-child{border-bottom:0}.price-row span{color:var(--muted)}
 .plan{position:relative}.plan.featured{border:2px solid var(--brand);box-shadow:var(--shadow)}.plan-price{font-size:46px;font-weight:950;letter-spacing:-.05em}.plan ul{padding-left:20px;color:var(--muted)}
 .settings-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.preview{background:#e7f6ec;border:1px solid #b9e3c8;border-radius:18px;padding:18px;white-space:pre-wrap}
+.faq{display:grid;gap:12px;max-width:860px}.faq details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px}.faq summary{font-weight:900;cursor:pointer}.faq summary:focus-visible{outline:3px solid rgba(10,75,214,.35);outline-offset:3px}.faq p{color:var(--muted);margin:10px 0 0}
 footer{background:#101828;color:#cbd5e1;padding:38px 0}.footer-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,90px);background:#101828;color:#fff;padding:14px 18px;border-radius:14px;font-weight:800;box-shadow:var(--shadow);transition:.25s;z-index:50;max-width:calc(100% - 32px);text-align:center}.toast.show{transform:translate(-50%,0)}
 @media(max-width:900px){.hero-grid,.booking-layout,.calc{grid-template-columns:1fr}.phone{justify-self:start}.grid3{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}.summary{position:static}.nav{display:none}}
@@ -67,7 +69,7 @@ footer{background:#101828;color:#cbd5e1;padding:38px 0}.footer-grid{display:flex
 <body>
 <header class="top"><div class="wrap topin">
   <a class="logo" href="#start" style="text-decoration:none">Termin<span>Klar</span></a>
-  <nav class="nav"><a href="#rechner">Rechner</a><a href="#buchen">Buchung testen</a><a href="#dashboard">Dashboard</a><a href="#preise">Preise</a></nav>
+  <nav class="nav"><a href="#rechner">Rechner</a><a href="#buchen">Buchung testen</a><a href="#dashboard">Dashboard</a><a href="#preise">Preise</a><a href="#faq">FAQ</a></nav>
   <span class="demo-badge">Demo – keine echten Nachrichten</span>
 </div></header>
 
@@ -195,6 +197,19 @@ footer{background:#101828;color:#cbd5e1;padding:38px 0}.footer-grid{display:flex
     <article class="card plan"><h3>Team</h3><div class="plan-price">CHF 49<span class="small muted">/Monat</span></div><ul><li>Bis 5 Personen / Kalender</li><li>Alles aus Solo</li><li>Team-Auslastung</li><li>Kundenliste und Wiederbuchung</li><li>Prioritäts-Support geplant</li></ul><a class="btn btn-ghost" href="https://www.instagram.com/terminklar.schweiz/" target="_blank" rel="noopener">Pilot gratis anfragen (Instagram)</a><p class="small muted">Schreib uns auf Instagram: Salon + Ort.</p></article>
   </div>
   <div class="notice" style="margin-top:20px"><strong>Ehrliche Grenze:</strong> Im Pilot sind Erinnerungen manuell und kostenlos – kein Anbieter-Konto, keine Nachrichtenkosten. Automatische Erinnerungen brauchen später Einwilligung und einen offiziellen Anbieter. Keine Garantie, dass jeder Kunde erscheint. Keine Anzahlung als Standard.</div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Häufige Fragen</div><h2>Ehrlich beantwortet, ohne Verkaufsdruck.</h2><p>TerminKlar Schweiz ist im Pilot. Darum zeigen wir keine erfundenen Kunden, Bewertungen oder Erfolgszahlen – nur, was die Demo kann und wo die Grenzen sind.</p></div>
+  <div class="faq">
+    <details><summary>Was kostet der Pilot?</summary><p>Die ersten 14 Tage sind gratis: keine Kreditkarte, keine Einrichtungsgebühr und keine automatische Verlängerung. Danach geht es nur mit deinem ausdrücklichen Ja weiter – CHF 29 pro Monat Solo oder CHF 49 pro Monat Team, monatlich kündbar.</p></details>
+    <details><summary>Gibt es Provision auf Buchungen?</summary><p>Nein. TerminKlar nimmt 0% Provision. Der Preis ist das Monatsabo nach dem Pilot, wenn du dich dafür entscheidest.</p></details>
+    <details><summary>Müssen Kunden eine Anzahlung zahlen?</summary><p>Nein, als Standard nicht. Kunden werden freundlich erinnert und können einfach bestätigen, verschieben oder absagen. So bleiben Termine planbar, ohne Kunden zu bestrafen.</p></details>
+    <details><summary>Sind die Erinnerungen automatisch?</summary><p>Im Pilot noch nicht. Du sendest Erinnerungen kostenlos manuell per WhatsApp- oder SMS-Link mit fertigem Text – ohne Anbieter-Konto und ohne Nachrichtenkosten. Automatische Erinnerungen wären später nur mit Einwilligung der Kunden und über einen offiziellen Anbieter möglich.</p></details>
+    <details><summary>Garantiert TerminKlar weniger No-shows?</summary><p>Nein, das kann ehrlich niemand garantieren. Erinnerungen und Warteliste helfen, Absagen früher zu sehen und freie Plätze leichter wieder zu füllen.</p></details>
+    <details><summary>Was passiert mit Kundendaten in dieser Demo?</summary><p>Demo-Buchungen und Nummern bleiben nur lokal in diesem Browser. Es werden keine automatischen Nachrichten gesendet. Im Pilot werden Kundendaten nur für den Termin und die Erinnerung verwendet, mit Einwilligung der Kunden.</p></details>
+    <details><summary>Wie starte ich den Pilot?</summary><p>Schreib auf Instagram einfach Salon + Ort an @terminklar.schweiz. Wir richten Leistungen, Preise, Öffnungszeiten und Personen mit dir ein und du testest 14 Tage gratis.</p></details>
+  </div>
 </div></section>
 </main>
 
