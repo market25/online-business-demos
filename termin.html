@@ -76,7 +76,7 @@ footer{background:#101828;color:#cbd5e1;padding:38px 0}.footer-grid{display:flex
   <div>
     <div class="eyebrow">Für Barber, Coiffeure, Kosmetik & Nails</div>
     <h1>Buchungssystem ohne Anzahlung: Termine retten statt Kunden bestrafen.</h1>
-    <p class="lead">Kunden buchen online ohne Anzahlung. Freundliche Erinnerungen lassen sie mit einem Tipp bestätigen, verschieben oder absagen. Wird ein Platz frei, bietet die Warteliste ihn automatisch dem nächsten Kunden an.</p>
+    <p class="lead">Kunden buchen online ohne Anzahlung. Freundliche Erinnerungen lassen sie mit einem Tipp bestätigen, verschieben oder absagen. Wird ein Platz frei, kann die Warteliste ihn dem nächsten Kunden anbieten.</p>
     <div class="actions"><a class="btn btn-primary" href="#preise">14 Tage Pilot gratis – CHF 29/Monat</a><a class="btn btn-ghost" href="#buchen">Buchung als Kunde testen</a></div>
     <p class="small muted" style="margin-top:18px">Für <a href="buchungssystem-coiffeur-schweiz.html">Coiffeure in der Schweiz</a> · <a href="terminsoftware-barber-schweiz.html">Barber in der Schweiz</a> · <a href="no-show-vermeiden-salon.html">No-shows im Salon vermeiden</a></p>
     <div class="trust"><span>✓ 14 Tage gratis testen</span><span>✓ Keine Kreditkarte</span><span>✓ Keine Einrichtungsgebühr im Pilot</span><span>✓ 0% Provision</span><span>✓ Monatlich kündbar</span><span>✓ Keine Anzahlung als Standard</span></div>
@@ -204,7 +204,7 @@ footer{background:#101828;color:#cbd5e1;padding:38px 0}.footer-grid{display:flex
 
 <script>
 "use strict";
-const STORAGE_KEY="terminRettenDemoV2";
+const STORAGE_KEY="terminRettenDemoV3";
 const services=[
  {id:"cut",name:"Herrenschnitt",duration:40,price:38,desc:"Waschen, Schnitt & Styling"},
  {id:"beard",name:"Bart & Konturen",duration:25,price:25,desc:"Trimmen, Konturen, Pflege"},
@@ -214,7 +214,7 @@ const services=[
  {id:"brows",name:"Brows & Lashes",duration:45,price:49,desc:"Formen und Färben"}
 ];
 const staff=[
- {id:"durim",name:"Alex",role:"Barber / Inhaber (Beispiel)"},
+ {id:"alex",name:"Alex",role:"Barber / Inhaber (Beispiel)"},
  {id:"lea",name:"Lea",role:"Coiffeuse"},
  {id:"mia",name:"Mia",role:"Kosmetik & Nails"}
 ];
@@ -224,18 +224,18 @@ function defaultState(){
  return {
   settings:{company:"Barber Beispiel Luzern",open:"09:00",close:"18:00",optionalDeposit:false,depositType:"percent",depositValue:30,cancelHours:24,reminder:"24,2"},
   bookings:[
-   {id:"seed1",serviceId:"cut",staffId:"durim",date:isoDate(addDays(0)),time:"10:00",name:"Luca Muster",phone:"079 111 22 33",status:"confirmed",depositPaid:false,deposit:0,price:38},
-   {id:"seed2",serviceId:"beard",staffId:"durim",date:isoDate(addDays(0)),time:"13:30",name:"Noah Beispiel",phone:"078 222 33 44",status:"confirmed",depositPaid:false,deposit:0,price:25},
+   {id:"seed1",serviceId:"cut",staffId:"alex",date:isoDate(addDays(0)),time:"10:00",name:"Luca Muster",phone:"079 111 22 33",status:"confirmed",depositPaid:false,deposit:0,price:38},
+   {id:"seed2",serviceId:"beard",staffId:"alex",date:isoDate(addDays(0)),time:"13:30",name:"Noah Beispiel",phone:"078 222 33 44",status:"confirmed",depositPaid:false,deposit:0,price:25},
    {id:"seed3",serviceId:"combo",staffId:"lea",date:isoDate(addDays(1)),time:"09:00",name:"Sara Demo",phone:"076 333 44 55",status:"confirmed",depositPaid:false,deposit:0,price:55},
    {id:"seed4",serviceId:"nails",staffId:"mia",date:isoDate(addDays(2)),time:"15:00",name:"Mia Kundin",phone:"079 444 55 66",status:"confirmed",depositPaid:false,deposit:0,price:65}
   ],
   waitlist:[
-   {id:"wait1",serviceId:"cut",staffId:"durim",date:isoDate(addDays(0)),name:"Nina Warteliste",phone:"079 555 66 77",status:"waiting",offer:null}
+   {id:"wait1",serviceId:"cut",staffId:"alex",date:isoDate(addDays(0)),name:"Nina Warteliste",phone:"079 555 66 77",status:"waiting",offer:null}
   ]
  };
 }
 let state=loadState();
-let selection={serviceId:"cut",staffId:"durim",date:isoDate(addDays(1)),time:""};
+let selection={serviceId:"cut",staffId:"alex",date:isoDate(addDays(1)),time:""};
 const $=id=>document.getElementById(id);
 const chf=n=>"CHF "+Number(n||0).toLocaleString("de-CH",{minimumFractionDigits:Number.isInteger(n)?0:2,maximumFractionDigits:2});
 function loadState(){try{const raw=localStorage.getItem(STORAGE_KEY);if(raw){const parsed=JSON.parse(raw);if(parsed.settings&&Array.isArray(parsed.bookings)){if(!Array.isArray(parsed.waitlist))parsed.waitlist=[];if(parsed.settings.optionalDeposit===undefined)parsed.settings.optionalDeposit=false;return parsed}}}catch(e){}return defaultState()}
@@ -383,7 +383,7 @@ $("saveSettings").addEventListener("click",()=>{
  state.settings={company:$("companyName").value.trim()||"Mein Salon",open,close,optionalDeposit:$("optionalDeposit").checked,depositType:$("depositType").value,depositValue:Number($("depositValue").value)||0,cancelHours:Math.max(0,Number($("cancelHours").value)||0),reminder:$("reminderHours").value};
  selection.time="";saveState();renderAll();toast("Einstellungen gespeichert.");
 });
-$("loadExample").addEventListener("click",()=>{state=defaultState();saveState();fillSettings();selection={serviceId:"cut",staffId:"durim",date:isoDate(addDays(1)),time:""};$("bookingSuccess").replaceChildren();renderAll();toast("Beispiel-Daten geladen.")});
+$("loadExample").addEventListener("click",()=>{state=defaultState();saveState();fillSettings();selection={serviceId:"cut",staffId:"alex",date:isoDate(addDays(1)),time:""};$("bookingSuccess").replaceChildren();renderAll();toast("Beispiel-Daten geladen.")});
 $("resetDemo").addEventListener("click",()=>{localStorage.removeItem(STORAGE_KEY);state=defaultState();state.bookings=[];state.waitlist=[];saveState();fillSettings();selection.time="";$("bookingSuccess").replaceChildren();renderAll();toast("Demo zurückgesetzt. Buchungen gelöscht.")});
 
 $("optionalDeposit").addEventListener("change",e=>{$("depositType").disabled=!e.target.checked;$("depositValue").disabled=!e.target.checked});
