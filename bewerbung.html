@@ -117,8 +117,6 @@
     .sticky-cta{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none;align-items:center;justify-content:space-between;gap:12px;background:rgba(20,33,61,.96);color:#fff;border-radius:18px;padding:12px;box-shadow:var(--shadow)}
     .sticky-cta strong{display:block;line-height:1.15}.sticky-cta span{color:#cbd6ec;font-size:13px}
     .sticky-cta .btn{padding:13px 17px;white-space:nowrap}
-    .toast{position:fixed;left:50%;bottom:96px;z-index:40;transform:translate(-50%,20px);opacity:0;pointer-events:none;max-width:min(520px,calc(100% - 32px));background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:16px;padding:16px 18px;font-weight:750;transition:.22s ease}
-    .toast.show{opacity:1;transform:translate(-50%,0)}
     @media(max-width:860px){
       .nav{display:none}.hero{padding-top:38px}.hero-grid,.check-layout,.price-wrap{grid-template-columns:1fr}
       .preview-card{transform:none}.grid-3{grid-template-columns:1fr}.grid-2{grid-template-columns:1fr}
@@ -153,8 +151,8 @@
       <div class="wrap hero-grid">
         <div>
           <span class="eyebrow">🇨🇭 Für Bewerbungen in der Schweiz</span>
-          <h1>Klare Bewerbung. <span class="accent">Ohne leere Seite.</span></h1>
-          <p class="lead">Lebenslauf-Strukturen, Bewerbungsschreiben und Formulierungshilfen zum selbst Ausfüllen – besonders für Logistik, Reinigung, Bau, Gastronomie und Verkauf.</p>
+          <h1>Keine Antwort? <span class="accent">Zeige deine Erfahrung klarer.</span></h1>
+          <p class="lead">Digitales Bewerbungs-Paket Schweiz mit Lebenslauf-Vorlagen, Schreiben, Beispielen und Checkliste. Für Logistik, Reinigung, Verkauf und Quereinstieg.</p>
 
           <div class="hero-points" aria-label="Produktvorteile">
             <div class="hero-point"><strong>8 Vorlagen</strong><span>3 Lebensläufe + 5 Schreiben</span></div>
@@ -163,10 +161,10 @@
           </div>
 
           <div class="cta-row">
-            <button class="btn btn-primary js-buy" type="button">Paket für CHF 29 sichern →</button>
+            <a class="btn btn-primary" href="https://payhip.com/b/DRBgV" rel="noopener">Paket für CHF 29 kaufen →</a>
             <a class="btn btn-secondary" href="#checkliste">Gratis Mini-Checkliste</a>
           </div>
-          <p class="micro">Testversion: Der Zahlungslink wird vor dem Start mit Gumroad oder Stripe verbunden. Aktuell ist keine Zahlung aktiv.</p>
+          <p class="micro">CHF 29 einmalig · Kein Abo · Keine Jobgarantie · Vorlagen zum Selbstausfüllen, keine Vermittlung, kein Schreibservice. Kauf und Lieferung laufen über Payhip. Nach Zahlung erhältst du die Datei automatisch.</p>
         </div>
 
         <aside class="preview-card" aria-label="Fiktives Beispiel eines Lebenslaufs">
@@ -194,6 +192,21 @@
         </aside>
       </div>
     </div>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Das Problem</div>
+          <h2>Deine Erfahrung ist da. Sie sieht nur zu schwach aus.</h2>
+          <p>Viele Bewerbungen scheitern nicht an der Arbeit, sondern an unklaren Sätzen. Fleissig sagt wenig. Konkrete Aufgaben versteht ein Arbeitgeber sofort.</p>
+        </div>
+        <div class="grid grid-3">
+          <article class="card"><h3>Keine Antwort</h3><p>Keine Antwort trotz Arbeitserfahrung.</p></article>
+          <article class="card"><h3>Nur Floskeln</h3><p>Nur Floskeln im Lebenslauf statt klarer Aufgaben.</p></article>
+          <article class="card"><h3>Unklar formuliert</h3><p>Unklar, wie Aufgaben konkret beschrieben werden.</p></article>
+        </div>
+      </div>
+    </section>
 
     <section id="inhalt">
       <div class="wrap">
@@ -294,7 +307,7 @@
             <div class="score"><span id="scoreValue">0</span>/6</div>
             <div class="progress" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
             <p id="scoreText">Beginne oben mit dem ersten Punkt.</p>
-            <button class="btn btn-primary js-buy" type="button" style="width:100%">Alle Vorlagen für CHF 29</button>
+            <a class="btn btn-primary" href="https://payhip.com/b/DRBgV" rel="noopener" style="width:100%">Paket für CHF 29 kaufen →</a>
           </aside>
         </div>
       </div>
@@ -336,8 +349,8 @@
             <li>Fehlerliste</li>
             <li>Kein Abo</li>
           </ul>
-          <button class="btn btn-primary js-buy" type="button">Jetzt Paket sichern</button>
-          <p class="micro" style="color:#cbd6ec">Platzhalter für Gumroad/Stripe. In dieser Testversion wird noch keine Zahlung ausgeführt.</p>
+          <a class="btn btn-primary" href="https://payhip.com/b/DRBgV" rel="noopener">Paket für CHF 29 kaufen →</a>
+          <p class="micro" style="color:#cbd6ec">Sicherer Kauf über Payhip. CHF 29 einmalig, kein Abo. Zahlungsarten siehst du im Payhip-Checkout.</p>
         </aside>
       </div>
     </section>
@@ -367,7 +380,7 @@
           </details>
           <details>
             <summary>Wie erhalte ich das Paket?</summary>
-            <p>Nach dem Start wird die Datei nach der Online-Zahlung automatisch über Gumroad oder Stripe bereitgestellt. In dieser Testversion ist der Zahlungslink noch ein Platzhalter.</p>
+            <p>Nach Zahlung über Payhip wird die Datei automatisch bereitgestellt. Prüfe auch den Spam-Ordner, falls die Kaufbestätigung nicht ankommt.</p>
           </details>
         </div>
       </div>
@@ -378,7 +391,7 @@
         <div class="final">
           <h2>Bereit für eine klarere Bewerbung?</h2>
           <p>Starte mit einer guten Struktur statt mit einer leeren Seite. Passe die Vorlage an deine echte Erfahrung an und sende deine Bewerbung mit mehr Sicherheit.</p>
-          <button class="btn js-buy" type="button">Bewerbungs-Paket für CHF 29</button>
+          <a class="btn" href="https://payhip.com/b/DRBgV" rel="noopener">Paket für CHF 29 kaufen →</a>
         </div>
       </div>
     </section>
@@ -391,18 +404,16 @@
         Digitale Vorlagen zum selbst Ausfüllen.
       </div>
       <div>
-        Anbieter, Kontakt, Datenschutz, AGB und Widerrufs-/Rückerstattungsregeln werden vor dem öffentlichen Start ergänzt.<br>
-        Keine Stellenvermittlung. Keine Jobgarantie.
+        Kaufabwicklung über Payhip. Keine Stellenvermittlung. Keine Jobgarantie. Nur wahre Angaben eintragen.<br>
+        Es gelten die Bedingungen im Payhip-Checkout.
       </div>
     </div>
   </footer>
 
   <div class="sticky-cta" aria-label="Kaufbereich">
     <div><strong>Bewerbungs-Paket</strong><span>CHF 29 · einmalig</span></div>
-    <button class="btn btn-primary js-buy" type="button">Sichern</button>
+    <a class="btn btn-primary" href="https://payhip.com/b/DRBgV" rel="noopener">Kaufen</a>
   </div>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
     const examples = {
@@ -453,18 +464,6 @@
 
     checks.forEach((check) => check.addEventListener('change', updateScore));
     updateScore();
-
-    const toast = document.getElementById('toast');
-    let toastTimer;
-
-    document.querySelectorAll('.js-buy').forEach((button) => {
-      button.addEventListener('click', () => {
-        toast.textContent = 'Testversion: Hier wird später der Gumroad- oder Stripe-Zahlungslink eingesetzt. Es wurde keine Zahlung gestartet.';
-        toast.classList.add('show');
-        window.clearTimeout(toastTimer);
-        toastTimer = window.setTimeout(() => toast.classList.remove('show'), 5200);
-      });
-    });
   </script>
 </body>
 </html>
