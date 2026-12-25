@@ -21,13 +21,13 @@ button,.btn{display:inline-block;background:#16a34a;color:#fff;border:0;border-r
 table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #dbeafe;text-align:left}.price{font-size:36px;font-weight:900}.small{color:#64748b}
 footer{text-align:center;color:#64748b;padding:28px}.ex{width:100%;border-radius:18px;border:2px solid #dbeafe;margin:14px 0}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}.gallery img{width:100%;border-radius:16px}.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.vids video{width:100%;border-radius:16px;background:#10233f}.rule{background:#fef2f2;border:2px solid #fca5a5;border-radius:14px;padding:14px;margin:14px 0;font-size:18px}.good{background:#f0fdf4;border:2px solid #86efac;border-radius:14px;padding:14px;margin:14px 0;font-size:18px}
 </style></head><body>
-<header><nav><b>🟢 DropKlar</b><a href="#schritt1">1 Produkt</a><a href="#schritt2">2 Markt</a><a href="#schritt3">3 Geld</a><a href="#schritt4">4 Video</a><a href="#schritt5">5 Shop</a><a href="#schritt6">6 KI-UGC</a><a href="#alle">Alle Tools</a></nav></header>
+<header><nav><b>🟢 DropKlar</b><a href="#finder">⭐ Finder</a><a href="#schritt1">1 Produkt</a><a href="#schritt2">2 Markt</a><a href="#schritt3">3 Geld</a><a href="#schritt4">4 Video</a><a href="#schritt5">5 Shop</a><a href="#schritt6">6 KI-UGC</a><a href="#alle">Alle Tools</a></nav></header>
 <main>
 <div class="hero"><span class="badge">Gratis · keine Anmeldung · ganz einfach</span>
 <h1>Dropshipping.<br>Ganz einfach.</h1>
 <p class="big"><b>Du musst nur 6 Schritte machen.</b><br>1 Produkt finden. 2 Markt prüfen. 3 Geld rechnen. 4 Video machen. 5 Shop Text schreiben. 6 KI-UGC Video machen.</p>
 <p class="big">🟢 Grün = gut. 🟡 Gelb = Vorsicht. 🔴 Rot = nicht starten.</p>
-<a class="btn" href="#schritt1">▶ Start Schritt 1</a>
+<a class="btn" href="#finder">⭐ Produkt Finder: 1 Knopf drücken</a><a class="btn btn2" href="#schritt1">▶ Start Schritt 1</a>
 <p class="small">Ehrlich: DropKlar rechnet und hilft. Keine Sales Garantie. Echtes Produkt, ehrlicher Preis und ehrliche Lieferzeit sind Pflicht.</p></div>
 
 <div class="steps">
@@ -52,6 +52,16 @@ footer{text-align:center;color:#64748b;padding:28px}.ex{width:100%;border-radius
 <h3>Beispiel Video: So sieht KI-UGC aus</h3>
 <div class="vids"><div><video controls preload="metadata" src="dropklar-ki-ugc-beispiel-1-tierhaar.mp4"></video><b>Beispiel, KI-Video</b><br>Hook in 2 Sekunden, KI-Stimme, keine Musik.</div></div>
 </section>
+
+<section class="card" id="finder"><h2>⭐ Produkt Finder: 1 Knopf drücken</h2>
+<div class="what"><b>Was ist das?</b> Du drückst EINEN Knopf. DropKlar zeigt dir Produkte und analysiert selbst: Sales, Reviews, Gewinn, Risiko, Video-Idee. Du musst nichts eintippen.</div>
+<div class="do"><b>So einfach:</b> 1️⃣ Kategorie wählen oder „Alle“ lassen. 2️⃣ Grosser Knopf drücken. 3️⃣ Grünes Produkt nehmen → Knopf „Dieses Produkt nehmen“ füllt alle 6 Schritte automatisch aus.</div>
+<div class="row"><div><label>Kategorie</label><select id="fCat"><option value="">Alle</option><option>Tier</option><option>Küche</option><option>Zuhause</option><option>Auto</option><option>Beauty</option><option>Tech</option></select></div>
+<div><label>Wie viel Geld hast du für Muster?</label><select id="fBudget"><option value="999">Egal</option><option value="15">Bis CHF 15</option><option value="30">Bis CHF 30</option></select></div></div>
+<button style="font-size:24px;padding:20px 28px" onclick="finder()">⭐ PRODUKTE FINDEN</button>
+<button class="btn2" onclick="finder(true)">🔀 Andere zeigen</button>
+<div id="finderOut"></div>
+<p class="small">Ehrlich: Daten sind eine geprüfte Momentaufnahme vom 25.12.2026 (AliExpress Sales/Reviews, Meta Ads Laufzeiten, Konkurrenz-Preise), keine Live-Datenbank und keine Sales Garantie. Vor Verkauf: Muster bestellen, echtes Foto/Video, Preis und Lieferzeit neu prüfen.</p></section>
 <section class="card" id="schritt1"><h2>Schritt 1: Produkt finden 🔎</h2>
 <img class="ex" src="dropklar-beispiel-1-produkt.png" alt="Produkt Beispiel andere Tools gegen DropKlar"><p class="small">Beispiel Bild: links vorher/andere, rechts DropKlar. Keine Kundenresultate.</p>
 <div class="what"><b>Was ist das?</b> Du suchst ein Produkt, das ein Problem löst. Beispiel: Tierhaare auf dem Sofa → Tierhaar Roller.</div>
@@ -131,6 +141,14 @@ footer{text-align:center;color:#64748b;padding:28px}.ex{width:100%;border-radius
 <img class="ex" src="dropklar-beispiel-6-ki-ugc.png" alt="KI UGC Beispiel andere gegen DropKlar"><p class="small">Beispiel Bild: links vorher/andere, rechts DropKlar. Keine Kundenresultate.</p>
 <div class="what"><b>Was ist KI-UGC?</b> Ein KI-Avatar oder KI-Hände zeigen dein Produkt. KI-Stimme spricht ab Sekunde 0. Kein Creator, kein Dreh, keine Musik. Du brauchst nur: echtes Produktfoto + Text unten kopieren.</div>
 <div class="do"><b>So einfach, immer gleich:</b><br>1️⃣ Hook 0–2 Sek.: Problem gross zeigen, max. 7 Worte.<br>2️⃣ Produkt 2–8 Sek.: echt zeigen, wie es geht.<br>3️⃣ Vorher/Nachher 8–15 Sek.: Ergebnis zeigen, nichts erfinden.<br>4️⃣ Preis + Lieferzeit ehrlich. 5️⃣ Knopf: Link unten.<br>Format: hoch 9:16, 1080×1920, Untertitel gross, Text nicht ganz oben/unten.</div>
+<div class="good"><b>🎓 So machen Profis UGC Ads (Research) – DropKlar macht es besser:</b><br>
+• Erste 3 Sekunden entscheiden: ca. 68–71% Leute bleiben oder scrollen weg. Hook = Problem gross + Produkt sofort im Bild, kein Intro, kein Logo.<br>
+• 5 Teile immer gleich: Hook 0–3s → Problem 3–7s → Produkt zeigen 7–12s → Beweis/Vorher-Nachher 12–25s → 1 Knopf-Satz am Schluss.<br>
+• Handy-Look schlägt Studio: echte Umgebung, Gesicht zur Kamera, Produkt in der Hand ab Sekunde 1.<br>
+• Untertitel 5–8 Worte pro Karte, nicht ganz oben/unten (Plattform-Knöpfe verdecken sonst).<br>
+• Messen wie Profis: Hook-Rate = 3-Sekunden-Views ÷ Impressionen. Unter ca. 25% Meta / 30% TikTok = Hook schwach, nur Hook neu machen.<br>
+• Gewinner finden: ca. 7 Videos testen für 1 Gewinner. Darum hier 5–7 Hooks, gleicher Rest.<br>
+<b>Besser bei DropKlar:</b> KI-Avatar + KI-Stimme statt Creator CHF 50–118 und Warten, Script in Sekunden, ehrliches KI-Label, Preis/Lieferzeit wahr.</div>
 <label>Produkt</label><input id="uProduct" value="Tierhaar Roller">
 <label>Problem</label><input id="uProblem" value="Tierhaare überall auf Sofa und Kleidung">
 <div class="row"><div><label>Für wen?</label><input id="uAudience" value="Hunde und Katzen Besitzer"></div>
@@ -226,5 +244,41 @@ function abTest(){let a=$('abA').value.split('/').map(x=>parseFloat(x)||0),b=$('
 let ra=(a[0]||0)*(a[1]||0),rb=(b[0]||0)*(b[1]||0);
 $('abOut').textContent=`A Umsatz: CHF ${f(ra)}\nB Umsatz: CHF ${f(rb)}\nGewinner: ${ra>=rb?'A':'B'} (erst nach genug Sales glauben, nicht nach 2 Sales)`}
 function copyText(id){navigator.clipboard&&navigator.clipboard.writeText($(id).textContent)}
-findLinks();productScore();profit();ads();hooks();shopText();cartText();briefing();supplier();abTest();
+
+const PRODUCTS=[
+{name:"Tierhaar Roller",en:"pet hair remover",cat:"Tier",sales:34088,reviews:952,stars:4.9,cost:7,ship:2.5,price:24.9,trend:8,comp:7,adDays:223,risk:"Niedrig. Kein Akku, keine Grösse.",problem:"Tierhaare überall auf Sofa und Kleidung",aud:"Hunde und Katzen Besitzer"},
+{name:"Ölsprayer Glas 2-in-1",en:"oil sprayer bottle",cat:"Küche",sales:100000,reviews:3000,stars:4.8,cost:4.5,ship:2.5,price:19.9,trend:8,comp:8,adDays:120,risk:"Mittel. Glas kann brechen, Lebensmittel-Material prüfen.",problem:"Zu viel Öl in der Pfanne",aud:"Leute die gesund kochen"},
+{name:"Bewegungsmelder Nachtlicht",en:"motion sensor night light",cat:"Zuhause",sales:100000,reviews:3500,stars:4.8,cost:4,ship:2.5,price:19.9,trend:7,comp:8,adDays:150,risk:"Mittel. Akku/Elektronik, Retouren möglich.",problem:"Dunkler Flur in der Nacht",aud:"Familien und ältere Leute"},
+{name:"Mini Projektor HY300",en:"mini projector HY300",cat:"Tech",sales:50000,reviews:7866,stars:4.9,cost:35,ship:5,price:119,trend:8,comp:7,adDays:180,risk:"Hoch. Qualität, Garantie, teure Retouren, Zoll/MWST.",problem:"Kleiner TV, kein Kino zuhause",aud:"Film Fans und Gamer"},
+{name:"Haltungskorrektor",en:"posture corrector",cat:"Beauty",sales:10000,reviews:800,stars:4.5,cost:9,ship:2.5,price:29.9,trend:6,comp:7,adDays:293,risk:"Mittel. Keine Gesundheitsversprechen, Grössen-Retouren.",problem:"Runder Rücken am Schreibtisch",aud:"Büro Leute"},
+{name:"Kopfhaut Massager",en:"scalp massager",cat:"Beauty",sales:20000,reviews:1200,stars:4.7,cost:3.5,ship:2.5,price:19.9,trend:7,comp:6,adDays:90,risk:"Niedrig bis mittel. Keine Heilversprechen.",problem:"Juckende Kopfhaut, Stress",aud:"Frauen und Männer mit Haarpflege"},
+{name:"Magnet Handyhalter Auto",en:"magnetic car phone holder",cat:"Auto",sales:100000,reviews:4000,stars:4.7,cost:3,ship:2.5,price:19.9,trend:6,comp:10,adDays:200,risk:"Niedrig, aber Konkurrenz riesig, Preisdruck.",problem:"Handy fällt im Auto runter",aud:"Autofahrer"},
+{name:"Kabel Organizer Box",en:"cable organizer box",cat:"Zuhause",sales:32300,reviews:900,stars:4.8,cost:4.5,ship:2.5,price:19.9,trend:6,comp:6,adDays:60,risk:"Niedrig. Video weniger Wow.",problem:"Kabel Chaos auf dem Tisch",aud:"Home Office Leute"},
+{name:"Mini Schneebesen elektrisch",en:"electric mini whisk",cat:"Küche",sales:35300,reviews:1100,stars:4.7,cost:6,ship:2.5,price:19.9,trend:7,comp:7,adDays:80,risk:"Mittel. Akku, Küche Video gut.",problem:"Klumpen im Protein Shake",aud:"Fitness und Kaffee Leute"},
+{name:"Auto Luftpumpe",en:"portable tire inflator",cat:"Auto",sales:92864,reviews:2800,stars:4.8,cost:22,ship:4,price:49.9,trend:7,comp:7,adDays:160,risk:"Hoch. Akku, Garantie, Versand schwer.",problem:"Platter Reifen, keine Tankstelle",aud:"Autofahrer"}];
+function scoreOf(x){let s=Math.min(30,Math.log10(Math.max(1,x.sales))*7)+Math.min(20,x.reviews/50)+Math.max(0,(x.stars-3.5)*12)+x.trend*2+Math.min(10,x.adDays/25)-x.comp*2;return Math.max(0,Math.min(100,Math.round(s)))}
+let finderSeed=0;
+function finder(shuffle){if(shuffle)finderSeed++;
+let cat=$('fCat').value,budget=parseFloat($('fBudget').value)||999;
+let list=PRODUCTS.filter(x=>(!cat||x.cat===cat)&&(x.cost+x.ship)<=budget).map(x=>({...x,score:scoreOf(x),gain:x.price-x.cost-x.ship-x.price*.08-8}));
+list.sort((a,b)=>b.score-a.score);
+if(shuffle&&list.length>3)list=list.slice(finderSeed%3).concat(list.slice(0,finderSeed%3));
+list=list.slice(0,5);
+if(!list.length){$('finderOut').innerHTML='<div class="out">🔴 Kein Produkt mit diesem Filter. Budget höher oder Kategorie Alle.</div>';return}
+$('finderOut').innerHTML=list.map((x,i)=>{let idx=PRODUCTS.indexOf(PRODUCTS.find(y=>y.name===x.name));
+return `<div class="out" style="margin-top:14px"><b style="font-size:24px">${i+1}. ${x.score>=70?'🟢':x.score>=45?'🟡':'🔴'} ${x.name}</b> · ${x.cat} · <b>${x.score}/100 Punkte</b>
+Problem: ${x.problem}
+Sales Hersteller: ${f(x.sales)} · Reviews: ${f(x.reviews)} · Sterne: ${x.stars} · Ad läuft: ${x.adDays} Tage
+Kosten ca. CHF ${f(x.cost+x.ship)} → Verkauf CHF ${f(x.price)} → Gewinn nach Werbung CHF 8: <b>CHF ${f(x.gain)} pro Sale</b>
+Rechnung: 10'000 Views × 2% Klick × 3% Kauf = 6 Sales = ca. CHF ${f(6*x.gain)} Gewinn (Beispiel, keine Garantie)
+⚠️ Risiko: ${x.risk}
+<button onclick="takeProduct(${idx})">✅ Dieses Produkt nehmen</button> <a class="btn btn2" target="_blank" rel="noopener" href="https://www.aliexpress.com/wholesale?SearchText=${encodeURIComponent(x.en)}">AliExpress prüfen</a> <a class="btn btn2" target="_blank" rel="noopener" href="https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=ALL&q=${encodeURIComponent(x.en)}&search_type=keyword_unordered">Meta Ads prüfen</a></div>`}).join('')}
+function takeProduct(i){let x=PRODUCTS[i];
+$('findName').value=x.name;$('pSales').value=x.sales;$('pReviews').value=x.reviews;$('pStars').value=x.stars;$('pTrend').value=x.trend;$('pComp').value=x.comp;$('pAdDays').value=x.adDays;
+$('mKey').value=x.en;$('mMyPrice').value=x.price;$('gPrice').value=x.price;$('gCost').value=x.cost;$('gShip').value=x.ship;$('aDays').value=x.adDays;
+$('hProduct').value=x.name;$('hProblem').value=x.problem;$('hAudience').value=x.aud;
+$('sKey').value=x.name+' Schweiz';$('uProduct').value=x.name;$('uProblem').value=x.problem;$('uAudience').value=x.aud;$('uPrice').value='CHF '+x.price.toFixed(2)+', Lieferung 5-8 Tage';
+findLinks();productScore();market();profit();ads();hooks();shopText();briefing();
+document.getElementById('schritt1').scrollIntoView({behavior:'smooth'})}
+finder();findLinks();productScore();profit();ads();hooks();shopText();cartText();briefing();supplier();abTest();
 </script></body></html>
