@@ -59,7 +59,7 @@ footer{text-align:center;color:#64748b;padding:28px}.ex{width:100%;border-radius
 <div class="good"><b>🌲 Evergreen = verkauft das ganze Jahr.</b> Problem geht nie weg: Tierhaare, Küche, Ordnung, Auto, Schlaf, Körperpflege. Nachfrage bleibt ruhig, Video und Shop kannst du Jahre benutzen. Konkurrenz ist da, aber stabil.<br><b>🔥 Trend = verkauft schnell, kann schnell sterben.</b> Alle reden kurz darüber, dann weg. Viel Geld möglich, hohes Risiko, Werbung wird schnell teuer.<br><b>Einfache Regel: 70% Evergreen + 30% Trend testen.</b><br><b>So rechnen wir Evergreen Punkte (NICHT Momentaufnahme):</b> 5 Kriterien × 20 Punkte = Problem bleibt Jahre + Google-Trends-Linie 5 Jahre stabil/steigend + Saison flach (tiefster Monat noch über 50% vom besten Monat = Evergreen, unter 30% = Saison/Trend) + Sales/Reviews Tiefe über Jahre + Ads laufen lange. Ein guter Monat allein gibt keine Punkte.</div>
 <div class="row"><div><label>Typ</label><select id="fType"><option value="">Alle</option><option value="evergreen">🌲 Nur Evergreen (ganzes Jahr)</option><option value="trend">🔥 Nur Trend (schnell, Risiko)</option><option value="mix">🌲🔥 Mix</option></select></div>
 <div><label>Kategorie</label><select id="fCat"><option value="">Alle</option><option>Tier</option><option>Küche</option><option>Zuhause</option><option>Auto</option><option>Beauty</option><option>Tech</option><option>Reise</option><option>Fitness</option></select></div>
-</div><div class="row"><div><label>Wie viel Geld hast du für Muster?</label><select id="fBudget"><option value="999">Egal</option><option value="15">Bis CHF 15</option><option value="30">Bis CHF 30</option></select></div><div><label>Evergreen Test</label><div class="what">Problem in 1 Jahr noch da? Im Winter UND Sommer? Leute kaufen ohne TikTok Hype? 3x Ja = 🌲 Evergreen.</div></div></div>
+</div><div><label>Evergreen Test</label><div class="what">Problem in 1 Jahr noch da? Im Winter UND Sommer? Leute kaufen ohne TikTok Hype? 3x Ja = 🌲 Evergreen.</div></div>
 <button style="font-size:24px;padding:20px 28px" onclick="finder()">⭐ PRODUKTE FINDEN</button>
 <button class="btn2" onclick="finder(true)">🔀 Andere 5 zeigen (neu, keine Wiederholung)</button>
 <div id="finderOut"></div>
@@ -283,10 +283,10 @@ const PRODUCTS=[
 {"name": "Eisroller Gesicht", "type": "mix", "evergreen": 66, "everWhy": "Morgen Routine bleibt, Beauty Wellen kommen und gehen.", "en": "ice roller face", "cat": "Beauty", "sales": 45000, "reviews": 1800, "stars": 4.6, "cost": 3.5, "ship": 2.5, "price": 19.9, "trend": 7, "comp": 8, "adDays": 150, "risk": "Niedrig. Keine Heilversprechen.", "problem": "Geschwollenes Gesicht am Morgen", "aud": "Beauty Routine Leute", "y5": "Wellen, Basis bleibt", "season": "Sommer stärker", "base": 45, "years": "5+ Jahre"}];
 function scoreOf(x){let s=Math.min(30,Math.log10(Math.max(1,x.sales))*7)+Math.min(20,x.reviews/50)+Math.max(0,(x.stars-3.5)*12)+x.trend*2+Math.min(10,x.adDays/25)-x.comp*2;return Math.max(0,Math.min(100,Math.round(s)))}
 let seenNames=new Set(),finderRound=0,lastFilterKey="";
-function finder(next){let cat=$('fCat').value,budget=parseFloat($('fBudget').value)||999,typ=$('fType').value;
-let key=cat+"|"+budget+"|"+typ;if(key!==lastFilterKey){seenNames.clear();finderRound=0;lastFilterKey=key}
-let pool=PRODUCTS.filter(x=>(!cat||x.cat===cat)&&(!typ||x.type===typ)&&(x.cost+x.ship)<=budget).map(x=>({...x,score:scoreOf(x),gain:x.price-x.cost-x.ship-x.price*.08-8}));
-if(!pool.length){$('finderOut').innerHTML='<div class="out">🔴 Kein Produkt mit diesem Filter. Budget höher oder Kategorie Alle.</div>';return}
+function finder(next){let cat=$('fCat').value,typ=$('fType').value;
+let key=cat+"|"+typ;if(key!==lastFilterKey){seenNames.clear();finderRound=0;lastFilterKey=key}
+let pool=PRODUCTS.filter(x=>(!cat||x.cat===cat)&&(!typ||x.type===typ)).map(x=>({...x,score:scoreOf(x),gain:x.price-x.cost-x.ship-x.price*.08-8}));
+if(!pool.length){$('finderOut').innerHTML='<div class="out">🔴 Kein Produkt mit diesem Filter. Kategorie oder Typ auf Alle stellen.</div>';return}
 let fresh=pool.filter(x=>!seenNames.has(x.name));
 if(fresh.length<Math.min(5,pool.length)){seenNames.clear();fresh=pool.slice()}
 fresh.sort((a,b)=>(b.evergreen*.6+b.score*.4+Math.random()*18)-(a.evergreen*.6+a.score*.4+Math.random()*18));
